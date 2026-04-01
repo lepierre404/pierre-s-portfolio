@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-fr="Architecture Réseau - Pierre Lauret" data-en="Network Architecture - Pierre Lauret">Architecture Réseau - Pierre Lauret</title>
+    <style>
+        /* --- CHARTE GRAPHIQUE COMMUNE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Bouton de traduction (Style Raspberry) */
+        .language-toggle {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: white; border: none; padding: 10px 20px;
+            border-radius: 25px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .language-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none; display: flex; justify-content: center;
+            flex-wrap: wrap; gap: 2rem; padding: 0 2rem;
+        }
+        nav a {
+            color: #333; text-decoration: none; font-weight: 600;
+            padding: 0.5rem 1rem; border-radius: 8px; transition: 0.3s;
+        }
+        nav a:hover { background: #4a5568; color: white; }
+
+        /* Main Content Section */
+        main { padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+        .projet-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #2d3748; font-size: 2.5rem; margin-bottom: 2rem;
+            text-align: center; position: relative; padding-bottom: 1rem;
+        }
+        h1::after {
+            content: ''; position: absolute; bottom: 0; left: 50%;
+            transform: translateX(-50%); width: 100px; height: 4px;
+            background: linear-gradient(to right, #4a5568, #718096); border-radius: 2px;
+        }
+
+        h2 {
+            color: #2d3748; font-size: 1.8rem; margin: 2.5rem 0 1.5rem 0;
+            border-left: 4px solid #4a5568; padding-left: 1rem;
+        }
+
+        .objectif-box {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            padding: 2rem; border-radius: 15px;
+            border-left: 5px solid #4a5568; margin: 2rem 0;
+        }
+
+        /* --- CARROUSEL 3D ADAPTÉ --- */
+        .carousel-outer-container {
+            position: relative; width: 100%; height: 450px;
+            display: flex; justify-content: center; align-items: center;
+            margin: 3rem 0; perspective: 1500px;
+        }
+
+        .carousel {
+            position: relative; width: 600px; height: 337px;
+            transform-style: preserve-3d; transition: transform 0.8s;
+        }
+
+        .slide {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 12px; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            background: white;
+        }
+        .slide img { width: 100%; height: 100%; object-fit: contain; background: #eee; }
+
+        /* États du Carrousel */
+        .slide.active { transform: translateZ(250px); z-index: 10; opacity: 1; }
+        .slide.prev { transform: translateX(-60%) translateZ(-150px) rotateY(25deg); z-index: 5; opacity: 0.7; }
+        .slide.next { transform: translateX(60%) translateZ(-150px) rotateY(-25deg); z-index: 5; opacity: 0.7; }
+        .slide.hidden { transform: translateZ(-400px); opacity: 0; z-index: 0; }
+
+        /* Flèches de navigation */
+        .nav-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: #4a5568; color: white; border: none;
+            width: 50px; height: 50px; cursor: pointer;
+            border-radius: 50%; z-index: 20; transition: 0.3s;
+            font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+        }
+        .nav-arrow:hover { background: #2d3748; transform: translateY(-50%) scale(1.1); }
+        .prev-arrow { left: -20px; }
+        .next-arrow { right: -20px; }
+
+        /* Technologies Cards */
+        .technologies {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin: 2rem 0;
+        }
+        .tech-card {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white; padding: 1.5rem; border-radius: 15px; transition: 0.3s;
+        }
+        .tech-card h3 { color: white; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px;}
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel { width: 90%; height: 200px; }
+            .carousel-outer-container { height: 300px; }
+            .projet-section { padding: 1.5rem; }
+            .nav-arrow { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="language-toggle" onclick="toggleLanguage()">
+        <span id="flag">🇬🇧</span> <span id="lang-text">FR</span>
+    </button>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                <li><a href="index.html#competences" data-fr="Compétences" data-en="Skills">Compétences</a></li>
+                <li><a href="index.html#projets" data-fr="Projets" data-en="Projects">Projets</a></li>
+                <li><a href="index.html#cv" data-fr="Mon CV" data-en="My CV">Mon CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="projet-section">
+            <h1 data-fr="Safescreen : système d'affichage multimédia sécurisé" data-en="Safescreen: secure multimedia display system">Safescreen : système d'affichage multimédia sécurisé</h1>
+
+            <div class="objectif-box">
+                <p><strong data-fr="Objectif :" data-en="Objective:">Objectif :</strong> 
+                <span data-fr="Notre client était une Ehpad souhaitant mettre en place un système d'affichage multimédia pour les résidents, avec une exigence de haute disponibilité afin d'assurer une expérience utilisateur fluide et sans interruption." 
+                      data-en="Our client was an Ehpad wishing to set up a multimedia display system for residents, with a requirement for high availability in order to ensure a smooth and uninterrupted user experience.">
+                Notre client était une Ehpad souhaitant mettre en place un système d'affichage multimédia pour les résidents, avec une exigence de haute disponibilité afin d'assurer une expérience utilisateur fluide et sans interruption.
+                </span></p>
+            </div>
+
+            <div class="carousel-outer-container">
+                <button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
+                <div class="carousel" id="carousel">
+                    <div class="slide"><img src="img/Projet_pdf/1.jpg" alt="Slide 1"></div>
+                    <div class="slide"><img src="img/Projet_pdf/2.jpg" alt="Slide 2"></div>
+                    <div class="slide"><img src="img/Projet_pdf/3.jpg" alt="Slide 3"></div>
+                    <div class="slide"><img src="img/Projet_pdf/4.jpg" alt="Slide 4"></div>
+                    <div class="slide"><img src="img/Projet_pdf/5.jpg" alt="Slide 5"></div>
+                    <div class="slide"><img src="img/Projet_pdf/6.jpg" alt="Slide 6"></div>
+                    <div class="slide"><img src="img/Projet_pdf/7.jpg" alt="Slide 7"></div>
+                    <div class="slide"><img src="img/Projet_pdf/8.jpg" alt="Slide 8"></div>
+                    <div class="slide"><img src="img/Projet_pdf/9.jpg" alt="Slide 9"></div>
+                    <div class="slide"><img src="img/Projet_pdf/10.jpg" alt="Slide 10"></div>
+                    <div class="slide"><img src="img/Projet_pdf/11.jpg" alt="Slide 11"></div>
+                    <div class="slide"><img src="img/Projet_pdf/12.jpg" alt="Slide 12"></div>
+                    <div class="slide"><img src="img/Projet_pdf/13.jpg" alt="Slide 13"></div>
+                </div>
+                <button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
+            </div>
+
+            <div class="technologies">
+                <div class="tech-card">
+                    <h3 data-fr="🌐 Connectivité & segmentation réseau" 
+                        data-en="🌐 Connectivity & network segmentation">
+                        🌐 Connectivité & segmentation réseau
+                    </h3>
+                    <p data-fr="Conception d'un réseau local (LAN) segmenté pour isoler les flux audiovisuels. 
+                    Optimisation de la bande passante pour garantir une diffusion continue sans impacter les services critiques de l'établissement." 
+                        data-en="Designing a segmented LAN to isolate audiovisual flows. 
+                        Bandwidth optimization to ensure continuous broadcasting without impacting critical facility services.">
+                        Conception d'un réseau local (LAN) segmenté pour isoler les flux audiovisuels. 
+                        Optimisation de la bande passante pour garantir une diffusion continue sans impacter les services critiques de l'établissement.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <h3 data-fr="📺 Ingénierie de diffusion multimédia" 
+                        data-en="📺 Multimedia broadcasting engineering">
+                        📺 Ingénierie de diffusion multimédia
+                    </h3>
+                    <p data-fr="Déploiement de terminaux Intel NUC configurés en mode Kiosque. 
+                    Gestion centralisée des flux via un NAS haute performance pour une qualité d'image HD constante sur tout le parc d'écrans." 
+                        data-en="Deployment of Intel NUC terminals configured in kiosk mode. 
+                        Centralized flow management via a high-performance NAS for consistent HD image quality across the entire screen network.">
+                        Déploiement de terminaux Intel NUC configurés en mode Kiosque. 
+                        Gestion centralisée des flux via un NAS haute performance pour une qualité d'image HD constante sur tout le parc d'écrans.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <h3 data-fr="🏗️ Fiabilité & haute disponibilité" 
+                        data-en="🏗️ Reliability & high availability">
+                        🏗️ Fiabilité & haute disponibilité
+                    </h3>
+                    <p data-fr="Architecture robuste avec redondance des données (RAID 1) et systèmes de mise en cache locale. 
+                    Une technologie invisible conçue pour fonctionner 24h/24 sans intervention technique." 
+                        data-en="Robust architecture with data redundancy (RAID 1) and local caching systems. 
+                        An invisible technology designed to operate 24/7 without technical intervention.">
+                        Architecture robuste avec redondance des données (RAID 1) et systèmes de mise en cache locale. 
+                        Une technologie invisible conçue pour fonctionner 24h/24 sans intervention technique.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- LOGIQUE DU CARROUSEL ---
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+        let autoPlayTimer;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next', 'hidden');
+                if (index === currentIndex) {
+                    slide.classList.add('active');
+                } else if (index === (currentIndex - 1 + slides.length) % slides.length) {
+                    slide.classList.add('prev');
+                } else if (index === (currentIndex + 1) % slides.length) {
+                    slide.classList.add('next');
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(nextSlide, 4000); 
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayTimer);
+            startAutoPlay();
+        }
+
+        // --- LOGIQUE DE TRADUCTION ---
+        let currentLang = 'fr';
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            const flag = document.getElementById('flag');
+            const langText = document.getElementById('lang-text');
+            
+            document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            if (currentLang === 'fr') {
+                flag.textContent = '🇫🇷'; langText.textContent = 'FR';
+                document.documentElement.lang = 'fr';
+            } else {
+                flag.textContent = '🇬🇧'; langText.textContent = 'EN';
+                document.documentElement.lang = 'en';
+            }
+        }
+
+        // Initialisation
+        updateCarousel();
+        startAutoPlay();
+    </script>
+</body>
+</html>

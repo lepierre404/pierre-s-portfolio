@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radiofréquences & SDR - Pierre Lauret</title>
+  <style>
+    /* Même DA que le projet Multimédia */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); min-height: 100vh; }
+    .language-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; background: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); font-weight: bold; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
+    header { background: rgba(255, 255, 255, 0.95); padding: 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; padding: 0 2rem; }
+    nav a { color: #333; text-decoration: none; font-weight: 600; padding: 0.5rem 1rem; border-radius: 8px; transition: all 0.3s ease; }
+    nav a:hover { background: #4a5568; color: white; transform: translateY(-2px); }
+    main { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .projet-section { background: rgba(255, 255, 255, 0.95); padding: 3rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    h1 { color: #2d3748; font-size: 2.5rem; margin-bottom: 2rem; text-align: center; position: relative; padding-bottom: 1rem; }
+    h1::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background: linear-gradient(to right, #4a5568, #718096); border-radius: 2px; }
+    h2 { color: #2d3748; font-size: 1.8rem; margin: 2.5rem 0 1.5rem 0; border-left: 4px solid #4a5568; padding-left: 1rem; }
+    .description-box { background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #4a5568; margin: 2rem 0; }
+    .technologies { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+    .tech-card { background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); color: white; padding: 1.5rem; border-radius: 15px; transition: all 0.3s ease; }
+    .tech-card:hover { transform: translateY(-5px); border-color: #718096; }
+    img { max-width: 80%; border-radius: 10px; margin: 2rem auto; display: block; box-shadow: 0 5px 20px rgba(0,0,0,0.2); cursor: zoom-in; }
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; cursor: zoom-out; }
+    .modal-content { max-width: 95%; max-height: 90vh; }
+  </style>
+</head>
+<body>
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <img class="modal-content" id="imgFull">
+  </div>
+
+  <button class="language-toggle" onclick="toggleLanguage()">
+    <span id="flag">🇫🇷</span> <span id="lang-text">FR</span>
+  </button>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html#accueil">Accueil</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="projet-section">
+      <h1 data-fr="Interception et Analyse de Signaux RF" data-en="RF Signal Interception & Analysis">Interception et Analyse de Signaux RF</h1>
+
+      <div class="description-box">
+        <p data-fr="Exploration du spectre radiofréquence à l'aide de la technologie SDR (Software Defined Radio). Ce projet se divise en deux axes : le suivi du trafic aérien ADS-B et la réception de la TNT."
+           data-en="Exploring the radio frequency spectrum using SDR technology. This project focuses on two areas: ADS-B aircraft traffic tracking and TNT reception.">
+           Exploration du spectre radiofréquence à l'aide de la technologie SDR (Software Defined Radio). Ce projet se divise en deux axes : le suivi du trafic aérien ADS-B et la réception de la TNT.
+        </p>
+      </div>
+
+      <h2 data-fr="Matériel et Logiciels" data-en="Hardware & Software">Matériel et Logiciels</h2>
+      <div class="technologies">
+        <div class="tech-card"><h3>📟 RTL-SDR Dongle</h3><p>Récepteur radio large bande piloté par logiciel.</p></div>
+        <div class="tech-card"><h3>🗼 Antenne Maison</h3><p>Antenne coaxiale colinéaire (1090 MHz) et Yagi-Uda.</p></div>
+        <div class="tech-card"><h3>💻 Logiciels</h3><p>dump1090, Zadig, VLC, TV Explorer.</p></div>
+      </div>
+
+      <h2 data-fr="Suivi du trafic aérien (ADS-B)" data-en="Aircraft Tracking (ADS-B)">Suivi du trafic aérien (ADS-B)</h2>
+      <div class="description-box">
+        <p data-fr="Dans cette partie, nous avons fabriqué une antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign), l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec Flightradar24." 
+           data-en="In this part, we built a homemade coaxial collinear antenna to capture ADS-B frames at 1090 MHz. After configuring WinUSB drivers via Zadig, we used dump1090 software to decode signals. We successfully visualized callsigns, altitude, and positions of aircraft within a 300 km radius in real-time.">
+           Dans cette partie, nous avons fabriqué une antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign), l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec Flightradar24.
+        </p>
+      </div>
+      <img src="img/Projet_ondes_telecom/interface_dump1090.png" alt="Interface dump1090">
+      <img src="img/Projet_ondes_telecom/carte_avions.png" alt="Carte des avions">
+      <img src="img/Projet_ondes_telecom/interface_RTL1090.png" alt="Interface RTL1090">
+
+      <h2 data-fr="Réception TNT sur PC" data-en="TNT Reception on PC">Réception TNT sur PC</h2>
+      <div class="description-box">
+        <p data-fr="Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre, la constellation et le taux d'erreur (BER) pour garantir une réception optimale. Finalement, grâce à un dongle AverTV et aux drivers appropriés, nous avons pu visionner le bouquet TNT directement sur un ordinateur via VLC, confirmant la bonne mise en œuvre du système de réception hertzien." 
+           data-en="This part involved installing a Yagi-Uda antenna for DVB-T signals. Using the TV Explorer analyzer, we studied the spectrum, constellation, and BER for optimal reception. Finally, with an AverTV dongle, we successfully viewed digital TV channels on a PC.">
+           Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre, la constellation et le taux d'erreur (BER) pour garantir une réception optimale. Finalement, grâce à un dongle AverTV et aux drivers appropriés, nous avons pu visionner le bouquet TNT directement sur un ordinateur via VLC, confirmant la bonne mise en œuvre du système de réception hertzien.
+        </p>
+      </div>
+      <img src="img/Projet_ondes_telecom/reception_TNT.png" alt="Réception TNT">
+      <img src="img/Projet_ondes_telecom/constellation_TNT.png" alt="Analyse TNT">
+
+    </section>
+  </main>
+
+  <script>
+    let currentLang = 'fr';
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => el.textContent = el.getAttribute(`data-${currentLang}`));
+      document.getElementById('flag').textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+    }
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("imgFull");
+    document.querySelectorAll('img').forEach(img => {
+      img.onclick = function() { if(this.id !== "imgFull") { modal.style.display = "flex"; modalImg.src = this.src; } }
+    });
+    function closeModal() { modal.style.display = "none"; }
+  </script>
+</body>
+</html>

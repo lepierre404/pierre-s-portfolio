@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Bouton de traduction -->
+    <button class="language-toggle" onclick="toggleLanguage()">
+        <span id="flag">🇫🇷</span>
+        <span id="lang-text">EN</span>
+    </button>
+
+    <!-- En-tête -->
+    <header>
+        <h1 data-fr="Bienvenue sur mon portfolio" data-en="Welcome to my portfolio">Bienvenue sur mon portfolio</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+            <li><a href="#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
+            <li><a href="#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
+            <li><a href="#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
+        </ul>
+    </nav>
+
+    <!-- Section Accueil -->
+    <section id="accueil">
+        <h2 data-fr="LAURET Pierre, Emmanuel" data-en="LAURET Pierre, Emmanuel">LAURET Pierre, Emmanuel</h2>
+        <img src="/img/photo_identite_LAURET_Pierre.jpeg" alt="Photo de profil">
+        <p data-fr="Je suis actuellement étudiant en BUT Réseaux & Télécommunications, à l'IUT de Terre Sainte. Passionné par les architectures de réseaux informatiques et la télécommunication, je m’intéresse particulièrement à la mise en place et à l’administration de serveurs, notamment via des environnements Linux en ligne de commande. Je suis curieux et souhaite approfondir mes connaissances et compétences techniques dans ces domaines." 
+           data-en="I am currently a student in BUT Networks & Telecommunications, at the IUT of Terre Sainte. Passionate about computer network architectures and telecommunications, I am particularly interested in the implementation and administration of servers, notably via command line Linux environments. I am curious and wish to deepen my knowledge and technical skills in these fields.">
+            Je suis actuellement étudiant en BUT Réseaux & Télécommunications, à l'IUT de Terre Sainte. Passionné par les architectures de réseaux informatiques et la télécommunication, je m’intéresse particulièrement à la mise en place et à l’administration de serveurs, notamment via des environnements Linux en ligne de commande. Je suis curieux et souhaite approfondir mes connaissances et compétences techniques dans ces domaines.
+        </p>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences">
+        <h2 data-fr="Mes compétences" data-en="My hard skills">Mes compétences</h2>
+        <div class="skills">
+            <div class="skill">
+                <strong data-fr="Configuration équipement réseau" data-en="Network Equipment Configuration">Configuration équipements réseau</strong>
+                <p>Cisco, pfSense, Stormshield</p>
+            </div>
+            <div class="skill">
+                <strong data-fr="Configuration de serveur" data-en="Server Configuration">Configuration de services</strong>
+                <p><strong>Linux:</strong> Web, DNS, DHCP, LDAP</p>
+                <p><strong>Windows:</strong> Active Directory</p>
+            </div>
+            <div class="skill">
+                <strong data-fr="Bases en programmation" data-en="Programming Basics">Bases en language informatique</strong>
+                <p>Python, HTML/CSS</p>
+            </div>
+            <div class="skill">
+                <strong data-fr="Utilisation de logiciels réseau" data-en="Network Software Usage">Utilisation de logiciels de simulation réseau</strong>
+                <p><strong>Simulation réseau :</strong> Cisco Packet Tracer, GNS3</p>
+                <p><strong>Virtualisation :</strong> Oracle VM VirtualBox, VMware Workstation Pro</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projets">
+        <h2 data-fr="Mes projets" data-en="My projects">Mes projets</h2>
+        <div class="projets">
+            <div class="projet">
+                <img src="img/WP/projet_raspberry_P1.jpg" alt="Supervision Raspberry PI" class="projet-image">
+                <div class="projet-content">
+                    <h3 data-fr="Supervision via Raspberry PI" data-en="Monitoring with Raspberry PI">Supervision via Raspberry PI</h3>
+                    <p data-fr="Configuration d'une Raspberry PI supervisant la température et l'humidité ambiante." 
+                       data-en="Configuration of a Raspberry PI monitoring temperature and ambient humidity.">
+                        Configuration d'une Raspberry PI supervisant la température et l'humidité ambiante.
+                    </p>
+                    <a href="projet_supervision_raspberry.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
+                </div>
+            </div>
+            <div class="projet">
+                <img src="img/WP/projet_redondance_P3.jpg" alt="Projet réseau redondant" class="projet-image">
+                <div class="projet-content">
+                    <h3 data-fr="Réseau multimédia redondant" data-en="Redundant Multimedia Network">Réseau multimédia redondant</h3>
+                    <p data-fr="Mise en place d'une architecture axée au service multimédia." 
+                       data-en="Implementation of a multimedia-focused architecture.">
+                        Mise en place d'une architecture axée au service multimédia.
+                    </p>
+                    <a href="projet_reseau_multimedia.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
+                </div>
+            </div>
+            <div class="projet">
+                <img src="img/WP/reseau_operateur.jpg" alt="Backbone OSPF MPLS" class="projet-image">
+                <div class="projet-content">
+                    <h3 data-fr="Backbone OSPF & MPLS" data-en="OSPF & MPLS Backbone">Backbone OSPF & MPLS</h3>
+                    <p data-fr="Conception d'un cœur de réseau opérateur avec routage dynamique et commutation d'étiquettes." 
+                       data-en="Design of an operator core network with dynamic routing and label switching.">
+                        Conception d'un cœur de réseau opérateur avec routage dynamique et commutation d'étiquettes.
+                    </p>
+                    <a href="projet_reseau_operateur.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
+                </div>
+            </div>
+            <div class="projet">
+                <img src="img/WP/ondes_telecom.jpg" alt="Interception SDR" class="projet-image">
+                <div class="projet-content">
+                    <h3 data-fr="Radiofréquences & SDR" data-en="Radio Frequencies & SDR">Radiofréquences & SDR</h3>
+                    <p data-fr="Interception de signaux ADS-B (avions) et réception du bouquet TNT via dongle SDR." 
+                       data-en="Interception of ADS-B signals (aircraft) and DVB-T reception via SDR dongle.">
+                        Interception de signaux ADS-B (avions) et réception du bouquet TNT via dongle SDR.
+                    </p>
+                    <a href="projet_telecom_sdr.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
+                </div>
+            </div>
+            <div class="projet">
+                <img src="img/WP/presentation_wallpaper.jpg" alt="Aperçu PDF" class="projet-image">
+                <div class="projet-content">
+                    <h3 data-fr="Safescreen : système d'affichage multimédia sécurisé" data-en="Safescreen: Secure Multimedia Display System">Safescreen : système d'affichage multimédia sécurisé</h3>
+                    <p data-fr="Une présentation interactive d'un projet fictif réalisé avec mes collègues de BUT Réseaux & Télécommunications, avec un défilement automatique."
+                    data-en="An interactive presentation of a fictional project carried out with my colleagues from BUT Networks & Telecommunications, with automatic scrolling.">
+                        Une présentation interactive d'un projet fictif réalisé avec mes collègues de BUT Réseaux & Télécommunications, avec un défilement automatique.
+                    </p>
+                    <a href="projet_fictif.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
+                </div>
+            </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Section CV -->
+    <section id="cv">
+        <h2 data-fr="Mon CV" data-en="My resume">Mon CV</h2>
+        <p data-fr="Vous pouvez télécharger mon CV au format PDF ci-dessous :" 
+           data-en="You can download my resume in PDF format below:">
+            Vous pouvez télécharger mon CV au format PDF ci-dessous :
+        </p>
+        <a href="CV LAURET Pierre.pdf" target="_blank" data-fr="Télécharger mon CV" data-en="Download my Resume">Télécharger mon CV</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-fr="© 2025 - LAURET Pierre | Tous droits réservés." data-en="© 2025 - LAURET Pierre | All rights reserved.">
+            © 2025 - LAURET Pierre | Tous droits réservés.
+        </p>
+        <div class="contact-info">
+            <p data-fr="Mes coordonnées :" data-en="My contact details :">
+            Mes coordonnées : 
+            </p>
+            <a href="tel:+262692522723">+262 692 52 27 23</a> |
+            <a href="mailto:p.emmanuellauret@mail.com">
+                <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.366l8.073-5.873C21.69 2.28 24 3.434 24 5.457z"/>
+                </svg>
+                Gmail |
+            <a href="https://www.linkedin.com/in/pierre-lauret-3aa379341/" target="_blank">
+                <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0A66C2">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                LinkedIn |
+            <a href="https://github.com/votre-username" target="_blank" rel="noopener noreferrer">
+                <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#181717">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+        </div>    
+    </footer>
+
+    <script>
+        let currentLang = 'fr';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            const flag = document.getElementById('flag');
+            const langText = document.getElementById('lang-text');
+            
+            // Traduire tous les éléments
+            const elements = document.querySelectorAll('[data-fr][data-en]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+            
+            // Afficher la langue ACTUELLE de la page
+            if (currentLang === 'fr') {
+                // Page en français -> afficher drapeau français
+                flag.textContent = '🇫🇷';
+                langText.textContent = 'FR';
+                document.documentElement.lang = 'fr';
+            } else {
+                // Page en anglais -> afficher drapeau anglais
+                flag.textContent = '🇬🇧';
+                langText.textContent = 'EN';
+                document.documentElement.lang = 'en';
+            }
+        }
+    </script>
+
+</body>
+</html>
