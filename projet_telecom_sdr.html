@@ -38,16 +38,18 @@
 
   <header>
     <nav>
-      <ul>
-        <li><a href="index.html#accueil">Accueil</a></li>
-        <li><a href="index.html#projets">Projets</a></li>
-      </ul>
+       <ul>
+           <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+           <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
+           <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
+           <li><a href="index.html#cv" data-fr="Mon CV" data-en="My Resume">Mon CV</a></li>
+       </ul>
     </nav>
   </header>
 
   <main>
     <section class="projet-section">
-      <h1 data-fr="Interception et Analyse de Signaux RF" data-en="RF Signal Interception & Analysis">Interception et Analyse de Signaux RF</h1>
+      <h1 data-fr="Interception et analyse de signaux RF" data-en="RF signal interception & analysis">Interception et analyse de signaux RF</h1>
 
       <div class="description-box">
         <p data-fr="Exploration du spectre radiofréquence à l'aide de la technologie SDR (Software Defined Radio). Ce projet se divise en deux axes : le suivi du trafic aérien ADS-B et la réception de la TNT."
@@ -56,34 +58,97 @@
         </p>
       </div>
 
-      <h2 data-fr="Matériel et Logiciels" data-en="Hardware & Software">Matériel et Logiciels</h2>
+      <h2 data-fr="Matériel et Logiciels" data-en="Hardware & software">Matériel et logiciels</h2>
       <div class="technologies">
-        <div class="tech-card"><h3>📟 RTL-SDR Dongle</h3><p>Récepteur radio large bande piloté par logiciel.</p></div>
-        <div class="tech-card"><h3>🗼 Antenne Maison</h3><p>Antenne coaxiale colinéaire (1090 MHz) et Yagi-Uda.</p></div>
-        <div class="tech-card"><h3>💻 Logiciels</h3><p>dump1090, Zadig, VLC, TV Explorer.</p></div>
+        <div class="tech-card"><h3>📟 RTL-SDR Dongle</h3>
+            <p data-fr="Ce périphérique permet entre autres de recevoir des signaux SDR comme son nom l’indique, mais aussi des signaux FM, DAB ou encore DVB-T." 
+              data-en="This device allows among other things to receive SDR signals as its name suggests, but also FM, DAB or even DVB-T signals.">
+              Ce périphérique permet entre autres de recevoir des signaux SDR comme son nom l’indique, mais aussi des signaux FM, DAB ou encore DVB-T.</p>
+          <img src="img/Projet_ondes_telecom/dongle_SDR.png" alt="Dongle SDR">
+        </div>
+        
+        <div class="tech-card"><h3>🗼 Antenne Maison</h3>
+          <p data-fr="Utilisation d'une antenne coaxiale colinéaire en polarisation verticale réalisée par les promotions précédentes. Pour une réception optimale,
+              nous avons décidé de placer l'antenne à un endroit en hauteur et dégagé." 
+              data-en="Use of a collinear coaxial antenna in vertical polarization carried out by previous promotions. For optimal reception,
+              we decided to place the antenna at a high and clear location.">
+              Utilisation d'une antenne coaxiale colinéaire en polarisation verticale réalisée par les promotions précédentes. Pour une réception optimale,
+              nous avons décidé de placer l'antenne à un endroit en hauteur et dégagé.</p>
+          <img src="img/Projet_ondes_telecom/position_antenne_maison.png" alt="Antenne maison">
+        </div>
+        <div class="tech-card"><h3>💻 Logiciels</h3>
+          <p>dump1090, Zadig, VLC, TV Explorer.</p>
+          <p data-fr="Plusieurs logiciels ont été utilisés pour ce projet dont Zadig, AverTV, dump1090 ou encore RTL1090." 
+              data-en="Several software programs were used for this project, including Zadig, AverTV, dump1090, and RTL1090.">
+              Plusieurs logiciels ont été utilisés pour ce projet dont Zadig, AverTV, dump1090 ou encore RTL1090.</p>
+          <ul>
+            <li data-fr="Zadig est un USB driver qui permet de faire communiquer le matériel avec le périphérique connecté." 
+              data-en="Zadig is a USB driver that allows the hardware to communicate with the connected device.">
+              Zadig est un USB driver qui permet de faire communiquer le matériel avec le périphérique connecté.</li>
+            <li data-fr="AverTV permet de visualiser le bouquet TNT à l'aide d'un autre dongle de la marque AverMedia." 
+              data-en="AverTV allows viewing the TNT bouquet using another dongle from the AverMedia brand.">
+              AverTV permet de visualiser le bouquet TNT à l'aide d'un autre dongle de la marque AverMedia.</li>
+            <li data-fr="dump1090 et RTL1090 restranscrivent les données des signaux ADS-B des avions comme le nom, ainsi que les coordonnées géographiques du vol." 
+              data-en="dump1090 and RTL1090 transcribe the data from aircraft ADS-B signals such as the name, as well as the geographical coordinates of the flight.">
+              dump1090 et RTL1090 restranscrivent les données des signaux ADS-B des avions comme le nom, ainsi que les coordonnées géographiques du vol.</li>
+          </ul>
+        </div>
       </div>
 
-      <h2 data-fr="Suivi du trafic aérien (ADS-B)" data-en="Aircraft Tracking (ADS-B)">Suivi du trafic aérien (ADS-B)</h2>
+      <h2 data-fr="Suivi du trafic aérien (ADS-B)" data-en="Aircraft tracking (ADS-B)">Suivi du trafic aérien (ADS-B)</h2>
       <div class="description-box">
-        <p data-fr="Dans cette partie, nous avons fabriqué une antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign), l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec Flightradar24." 
-           data-en="In this part, we built a homemade coaxial collinear antenna to capture ADS-B frames at 1090 MHz. After configuring WinUSB drivers via Zadig, we used dump1090 software to decode signals. We successfully visualized callsigns, altitude, and positions of aircraft within a 300 km radius in real-time.">
-           Dans cette partie, nous avons fabriqué une antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign), l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec Flightradar24.
+        <p data-fr="Dans cette partie, nous avons utilisé l'antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. 
+          Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign),
+          l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec l'outil web Flightradar24." 
+           data-en="In this part, we used the homemade collinear coaxial antenna to capture ADS-B frames emitted by aircraft on the 1090 MHz frequency. 
+          After configuring the WinUSB drivers via Zadig, we used the software dump1090 to decode the signals. We managed to view the call sign in real time,
+          the altitude and position of surrounding aircraft within a radius of 300 km, in correlation with the web tool Flightradar24.">
+           Dans cette partie, nous avons utilisé l'antenne coaxiale colinéaire maison pour capter les trames ADS-B émises par les avions sur la fréquence 1090 MHz. 
+          Après avoir configuré les drivers WinUSB via Zadig, nous avons utilisé le logiciel dump1090 pour décoder les signaux. Nous avons réussi à visualiser en temps réel l'indicatif d'appel (Callsign),
+          l'altitude et la position des aéronefs environnants dans un rayon de 300 km, en corrélation avec l'outil web Flightradar24.
         </p>
       </div>
       <img src="img/Projet_ondes_telecom/interface_dump1090.png" alt="Interface dump1090">
+            <p data-fr="En lançant le fichier dump1090.bat, une console s'ouvre et affiche les différentes informations des avions environnants." 
+              data-en="By launching the dump1090.bat file, a console opens and displays the different information of the surrounding aircraft.">
+              En lançant le fichier dump1090.bat, une console s'ouvre et affiche les différentes informations des avions environnants.</p>
       <img src="img/Projet_ondes_telecom/carte_avions.png" alt="Carte des avions">
+            <p data-fr="Lors du projet, nous nous sommes basés sur le site web flightradar24. Ce site nous permettait simplement de vérifier les informations fournies par dump1090." 
+              data-en="During the project, we based ourselves on the flightradar24 website. This site simply allowed us to check the information provided by dump1090.">
+              Lors du projet, nous nous sommes basés sur le site web flightradar24. Ce site nous permettait simplement de vérifier les informations fournies par dump1090.</p>
       <img src="img/Projet_ondes_telecom/interface_RTL1090.png" alt="Interface RTL1090">
+            <p data-fr="Une alternative nommée RTL1090 contient tout ce dont nous avons besoin, en commençant par la console affichant les informations des vols,
+              jusqu’à un affichage des positions des avions dans l’onglet Scope." 
+              data-en="An alternative named RTL1090 contains everything we need, starting with the console displaying flight information,
+              up to a display of aircraft positions in the Scope tab.">
+              Une alternative nommée RTL1090 contient tout ce dont nous avons besoin, en commençant par la console affichant les informations des vols,
+              jusqu’à un affichage des positions des avions dans l’onglet Scope.</p>
 
-      <h2 data-fr="Réception TNT sur PC" data-en="TNT Reception on PC">Réception TNT sur PC</h2>
+      <h2 data-fr="Réception TNT sur PC" data-en="TNT reception on PC">Réception TNT sur PC</h2>
       <div class="description-box">
-        <p data-fr="Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre, la constellation et le taux d'erreur (BER) pour garantir une réception optimale. Finalement, grâce à un dongle AverTV et aux drivers appropriés, nous avons pu visionner le bouquet TNT directement sur un ordinateur via VLC, confirmant la bonne mise en œuvre du système de réception hertzien." 
-           data-en="This part involved installing a Yagi-Uda antenna for DVB-T signals. Using the TV Explorer analyzer, we studied the spectrum, constellation, and BER for optimal reception. Finally, with an AverTV dongle, we successfully viewed digital TV channels on a PC.">
+        <p data-fr="Cette partie du projet consistait à découvrir et installer une antenne Yagi-Uda pour capter les signaux hertziens. 
+          À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre, la constellation et le taux d'erreur (BER) pour garantir une réception optimale. 
+          Finalement, grâce à un dongle AverTV et aux drivers appropriés, nous avons pu visionner le bouquet TNT directement sur un ordinateur, confirmant la bonne mise en œuvre du système de réception hertzien." 
+           data-en="This part of the project consisted in discovering and installing a Yagi-Uda antenna to capture terrestrial signals. 
+          Using the TV Explorer analyzer, we studied the spectrum, constellation and error rate (BER) to ensure optimal reception. 
+          Finally, thanks to an AverTV dongle and the appropriate drivers, we were able to view the TNT package directly on a computer, confirming the proper implementation of the wireless reception system.">
            Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre, la constellation et le taux d'erreur (BER) pour garantir une réception optimale. Finalement, grâce à un dongle AverTV et aux drivers appropriés, nous avons pu visionner le bouquet TNT directement sur un ordinateur via VLC, confirmant la bonne mise en œuvre du système de réception hertzien.
         </p>
       </div>
       <img src="img/Projet_ondes_telecom/reception_TNT.png" alt="Réception TNT">
+      <p data-fr="La figure ci-dessous montre l’utilisation du dongle. Lors de notre manipulation nous avons utilisé la mini-antenne (1) qui était fournie, et le dongle AverMedia (2) 
+        est également compatible avec une antenne Yagi-Uda par exemple. Pour cela, il suffit de la brancher au dongle à l’aide d’un câble coaxial." 
+         data-en="The figure above shows the dongle usage. During our manipulation, we used the mini-antenna (1) that was provided, and the AverMedia dongle (2) 
+        is also compatible with a Yagi-Uda antenna, for example. For this, it is enough to connect it to the dongle using a coaxial cable.">
+              La figure ci-dessus montre l’utilisation du dongle. Lors de notre manipulation nous avons utilisé la mini-antenne (1) qui était fournie, et le dongle AverMedia (2) 
+        est également compatible avec une antenne Yagi-Uda par exemple. Pour cela, il suffit de la brancher au dongle à l’aide d’un câble coaxial.</p>
       <img src="img/Projet_ondes_telecom/constellation_TNT.png" alt="Analyse TNT">
-
+      <p data-fr="Ci-dessus, nous avons visualisé la constellation du signal DVB-T/H en modulation 64-QAM, mesurée sur la fréquence 578,16 MHz, correspondant au canal 34 de la TNT à La Réunion. 
+      La constellation représente graphiquement les points modulés transmis dans le signal ; plus les points sont regroupés et nets, meilleure est la qualité de réception." 
+         data-en="Above, we have visualized the constellation of the DVB-T/H signal in 64-QAM modulation, measured on frequency 578.16 MHz, corresponding to channel 34 of the DTT in La Réunion. 
+      The constellation graphically represents the modulated points transmitted in the signal; the more grouped and neat the points are, the better the reception quality.">
+              Ci-dessus, nous avons visualisé la constellation du signal DVB-T/H en modulation 64-QAM, mesurée sur la fréquence 578,16 MHz, correspondant au canal 34 de la TNT à La Réunion. 
+      La constellation représente graphiquement les points modulés transmis dans le signal ; plus les points sont regroupés et nets, meilleure est la qualité de réception.</p>
     </section>
   </main>
 
