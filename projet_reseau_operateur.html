@@ -72,25 +72,39 @@
       
       <div class="description-box">
         <p><strong data-fr="Description :" data-en="Description:">Description :</strong> 
-        <span data-fr="Conception et déploiement d'un cœur de réseau (backbone) pour un opérateur, intégrant des protocoles de routage dynamique et une segmentation avancée." 
-              data-en="Design and deployment of an operator backbone, integrating dynamic routing protocols and advanced segmentation.">
-        Conception et déploiement d'un cœur de réseau (backbone) pour un opérateur, intégrant des protocoles de routage dynamique et une segmentation avancée.
+        <span data-fr="Conception et déploiement d'un cœur de réseau (backbone) d'un opérateur pour ses clients. Ce projet met en œuvre un routage dynamique robuste via OSPF et l'optimisation du transport de données par l'étiquetage MPLS.
+         3 IGP différents ont été utilisés afin de reproduire les différentes topologies possibles des clients d'un opérateur. Nous retrouvons donc EIGRP, OSPF et RIP, qui appartiennent chacun à un siège.
+         Pour relier les différents sièges à leurs sites distants, nous avons utilisé des VRF et du MPLS afin de permettre une séparation complète des flux et une meilleure gestion du réseau." 
+              data-en="Design and deployment of an operator backbone for their clients. This project implements robust dynamic routing via OSPF and data transport optimization through MPLS labeling.
+         3 different IGP protocols were used to reproduce the various possible topologies of the operator's clients. We find EIGRP, OSPF and RIP, each belonging to a different office.
+         To connect the different offices to their remote sites, we used VRFs and MPLS to allow complete separation of traffic flows and better network management.">
+        Conception et déploiement d'un cœur de réseau (backbone) d'un opérateur pour ses clients. Ce projet met en œuvre un routage dynamique robuste via OSPF et l'optimisation du transport de données par l'étiquetage MPLS.
+         3 IGP différents ont été utilisés afin de reproduire les différentes topologies possibles des clients d'un opérateur. Nous retrouvons donc EIGRP, OSPF et RIP, qui appartiennent chacun à une entreprise.
+         Pour relier les différents sièges à leurs sites distants, j'ai utilisé des VRF et du MPLS afin de permettre une séparation complète des flux et une meilleure gestion du réseau.
         </span></p>
       </div>
 
-      <h2 data-fr="Technologies utilisées" data-en="Technologies used">Technologies utilisées</h2>
+      <h2 data-fr="Technologies clés" data-en="Key technologies">Technologies clés</h2>
       <div class="technologies">
         <div class="tech-card">
-          <h3><span class="tech-icon">🛣️</span> IGP (OSPF, EIGRP, RIP)</h3>
-          <p data-fr="Protocoles de routage interne assurant la connectivité et la redistribution des routes aux extrémités du tunnel entre sites." data-en="Internal routing protocols ensuring connectivity and route redistribution between sites.">Protocoles de routage interne assurant la connectivité et la redistribution des routes aux extrémités du tunnel entre sites.</p>
+          <h3><span class="tech-icon">🛣️</span> IGP</h3>
+          <p data-fr="Différents IGP ont été utilisés, comme OSPF, EIGRP ou encore RIP. Ces derniers permettent une étanchéité et une redistribution des routes au 2 extrémités du tunnel (entre 2 sites)." 
+          data-en="Different IGP were used, such as OSPF, EIGRP or RIP. These allow for sealing and route redistribution at both ends of the tunnel (between 2 sites).">
+            Différents IGP ont été utilisés, comme OSPF, EIGRP ou encore RIP. Ces derniers permettent une étanchéité et une redistribution des routes au 2 extrémités du tunnel (entre 2 sites).</p>
         </div>
         <div class="tech-card">
           <h3><span class="tech-icon">🏷️</span> MPLS</h3>
-          <p data-fr="Commutation par étiquettes pour optimiser le transfert et préparer le réseau aux services de niveau 2 et 3." data-en="Label switching to optimize transfer and prepare the network for L2 and L3 services.">Commutation par étiquettes pour optimiser le transfert et préparer le réseau aux services de niveau 2 et 3.</p>
+          <p data-fr="Technologie permettant une commutation par étiquettes pour accélérer le transfert et préparer le réseau aux couches de niveau 2 et 3 du modèle OSI." data-en="Label switching technology to speed up forwarding and prepare the network for L2 and L3 layers of the OSI model.">
+            Technologie permettant une commutation par étiquettes pour accélérer le transfert et préparer le réseau aux couches de niveau 2 et 3 du modèle OSI.</p>
         </div>
         <div class="tech-card">
-          <h3><span class="tech-icon">🌐</span> Évasion Internet & VRF</h3>
-          <p data-fr="Création d'une VRF dédiée pour segmenter hermétiquement le trafic public du trafic privé." data-en="Creation of a dedicated VRF to hermetically segment public and private traffic.">Création d'une VRF dédiée pour segmenter hermétiquement le trafic public du trafic privé.</p>
+          <h3><span class="tech-icon">☁️​</span> <span data-fr="Évasion Internet via VRF dédié" data-en="Dedicated VRF for Internet Egress">Évasion Internet via VRF dédié</span></h3>
+          <p data-fr="Création d'une instance de routage virtuelle (VRF) spécifique pour segmenter hermétiquement le trafic Internet du trafic privé des clients. Cette méthode garantit une sécurité maximale en isolant les tables de routage et permet de gérer finement l'accès au réseau public 
+          via NAT et routes par défaut." 
+          data-en="Creation of a dedicated virtual routing instance (VRF) to hermetically segment Internet traffic from private client traffic. This method ensures maximum security by isolating routing tables and allows fine-grained management of public network access 
+          via NAT and default routes.">
+            Création d'une instance de routage virtuelle (VRF) spécifique pour segmenter hermétiquement le trafic Internet du trafic privé des clients. Cette méthode garantit une sécurité maximale en isolant les tables de routage et permet de gérer finement l'accès au réseau public 
+            via NAT et routes par défaut.</p>
         </div>
       </div>
 
@@ -117,9 +131,15 @@
 
       <h2 data-fr="Conclusion" data-en="Conclusion">Conclusion</h2>
       <div class="description-box">
-        <p data-fr="Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux." 
-           data-en="This project allowed me to design a complete operator core network. Implementing a dedicated VRF for Internet breakout was a key step in ensuring flow segmentation.">
-          Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux.
+        <p data-fr="Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète, alliant la robustesse du routage dynamique (OSPF, EIGRP) à la performance de la commutation par étiquettes MPLS. 
+           La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé, me permettant de garantir une segmentation hermétique et sécurisée des flux. Ce travail démontre ma capacité à administrer des infrastructures multi-services complexes 
+           tout en respectant les impératifs d'isolation et de haute disponibilité propres aux environnements de production." 
+           data-en="This project allowed me to design a complete operator core network architecture, combining the robustness of dynamic routing (OSPF, EIGRP) with the performance of MPLS label switching. 
+           The implementation of a dedicated VRF for Internet egress was a key step, enabling me to ensure hermetic and secure segmentation of traffic flows. This work demonstrates my ability to manage complex multi-service infrastructures 
+           while respecting the imperatives of isolation and high availability inherent to production environments.">
+           Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète, alliant la robustesse du routage dynamique (OSPF, EIGRP) à la performance de la commutation par étiquettes MPLS. 
+           La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé, me permettant de garantir une segmentation hermétique et sécurisée des flux. Ce travail démontre ma capacité à administrer des infrastructures multi-services complexes 
+           tout en respectant les impératifs d'isolation et de haute disponibilité propres aux environnements de production.
         </p>
       </div>
     </section>
