@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Réseau Opérateur MPLS - Pierre Lauret</title>
   <style>
-    /* Design System - Harmonisé avec Projet Multimédia */
+    /* Design System - Originel */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); min-height: 100vh; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); min-height: 100vh; overflow-x: hidden; }
     .language-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; background: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); font-weight: bold; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
     header { background: rgba(255, 255, 255, 0.95); padding: 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
     nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; padding: 0 2rem; }
@@ -22,9 +22,28 @@
     .technologies { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
     .tech-card { background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%); color: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; border: 2px solid transparent; }
     .tech-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-color: #718096; }
-    img { max-width: 80%; border-radius: 10px; margin: 2rem auto; display: block; box-shadow: 0 5px 20px rgba(0,0,0,0.2); cursor: zoom-in; transition: transform 0.3s ease; }
+
+    /* --- AJOUT DES STYLES CARROUSEL --- */
+    .carousel-outer-container { position: relative; width: 100%; height: 450px; display: flex; justify-content: center; align-items: center; margin: 3rem 0; perspective: 1500px; }
+    .carousel { position: relative; width: 600px; height: 337px; transform-style: preserve-3d; transition: transform 0.8s; }
+    .slide { position: absolute; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); background: white; }
+    .slide img { width: 100%; height: 100%; object-fit: contain; background: #eee; }
+    .slide.active { transform: translateZ(250px); z-index: 10; opacity: 1; }
+    .slide.prev { transform: translateX(-60%) translateZ(-150px) rotateY(25deg); z-index: 5; opacity: 0.7; }
+    .slide.next { transform: translateX(60%) translateZ(-150px) rotateY(-25deg); z-index: 5; opacity: 0.7; }
+    .slide.hidden { transform: translateZ(-400px); opacity: 0; z-index: 0; }
+    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: #4a5568; color: white; border: none; width: 50px; height: 50px; cursor: pointer; border-radius: 50%; z-index: 20; transition: 0.3s; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+    .nav-arrow:hover { background: #2d3748; transform: translateY(-50%) scale(1.1); }
+    .prev-arrow { left: -20px; }
+    .next-arrow { right: -20px; }
+
     .modal { display: none; position: fixed; z-index: 2000; padding: 20px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); cursor: zoom-out; justify-content: center; align-items: center; }
     .modal-content { max-width: 95%; max-height: 90vh; border-radius: 5px; }
+    
+    @media (max-width: 768px) {
+      .carousel { width: 90%; height: 200px; }
+      .carousel-outer-container { height: 300px; }
+    }
   </style>
 </head>
 <body>
@@ -38,12 +57,12 @@
 
   <header>
     <nav>
-       <ul>
-           <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-           <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-           <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-           <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-       </ul>
+        <ul>
+            <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
+            <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
+            <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
+            <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
+        </ul>
     </nav>
   </header>
 
@@ -76,31 +95,97 @@
       </div>
 
       <h2 data-fr="Architecture du projet" data-en="Project topology">Architecture du projet</h2>
-      <img src="img/Projet_reseau_operateur/reseau_operateur.png" alt="Réseau Opérateur">
+      
+      <div class="carousel-outer-container">
+          <button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
+          <div class="carousel" id="carousel">
+              <div class="slide"><img src="img/Projet_reseau_operateur/1.jpg" alt="Slide 1"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/2.jpg" alt="Slide 2"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/3.jpg" alt="Slide 3"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/4.jpg" alt="Slide 4"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/5.jpg" alt="Slide 5"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/6.jpg" alt="Slide 6"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/7.jpg" alt="Slide 7"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/8.jpg" alt="Slide 8"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/9.jpg" alt="Slide 9"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/10.jpg" alt="Slide 10"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/11.jpg" alt="Slide 11"></div>
+              <div class="slide"><img src="img/Projet_reseau_operateur/12.jpg" alt="Slide 12"></div>
+          </div>
+          <button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
+      </div>
 
       <h2 data-fr="Conclusion" data-en="Conclusion">Conclusion</h2>
       <div class="description-box">
-        <p data-fr="Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux, démontrant ma capacité à administrer des infrastructures complexes et hautement disponibles." 
-           data-en="This project allowed me to design a complete operator core network. Implementing a dedicated VRF for Internet breakout was a key step in ensuring flow segmentation, demonstrating my ability to manage complex and highly available infrastructures.">
-          Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux, démontrant ma capacité à administrer des infrastructures complexes et hautement disponibles.
+        <p data-fr="Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux." 
+           data-en="This project allowed me to design a complete operator core network. Implementing a dedicated VRF for Internet breakout was a key step in ensuring flow segmentation.">
+          Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé pour garantir une segmentation hermétique des flux.
         </p>
       </div>
     </section>
   </main>
 
   <script>
+    // --- LOGIQUE COMMUNE ---
     let currentLang = 'fr';
     function toggleLanguage() {
       currentLang = currentLang === 'fr' ? 'en' : 'fr';
       document.querySelectorAll('[data-fr][data-en]').forEach(el => el.textContent = el.getAttribute(`data-${currentLang}`));
       document.getElementById('flag').textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
     }
+
+    // --- LOGIQUE CARROUSEL ---
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+    let autoPlayTimer;
+
+    function updateCarousel() {
+        slides.forEach((slide, index) => {
+            slide.classList.remove('active', 'prev', 'next', 'hidden');
+            if (index === currentIndex) {
+                slide.classList.add('active');
+            } else if (index === (currentIndex - 1 + slides.length) % slides.length) {
+                slide.classList.add('prev');
+            } else if (index === (currentIndex + 1) % slides.length) {
+                slide.classList.add('next');
+            } else {
+                slide.classList.add('hidden');
+            }
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+        resetAutoPlay();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateCarousel();
+        resetAutoPlay();
+    }
+
+    function startAutoPlay() {
+        autoPlayTimer = setInterval(nextSlide, 4000); 
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayTimer);
+        startAutoPlay();
+    }
+
+    // --- LOGIQUE MODALE (ZOOM) ---
     const modal = document.getElementById("imageModal");
     const modalImg = document.getElementById("imgFull");
-    document.querySelectorAll('img').forEach(img => {
-      img.onclick = function() { if(this.id !== "imgFull") { modal.style.display = "flex"; modalImg.src = this.src; } }
+    document.querySelectorAll('.slide img').forEach(img => {
+      img.onclick = function() { modal.style.display = "flex"; modalImg.src = this.src; }
     });
     function closeModal() { modal.style.display = "none"; }
+
+    // Initialisation
+    updateCarousel();
+    startAutoPlay();
   </script>
 </body>
 </html>
