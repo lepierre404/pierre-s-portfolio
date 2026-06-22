@@ -102,19 +102,19 @@ nav a:hover, nav a.active {
     transform: translateY(-2px);
 }
 
-/* --- CONFIGURATION DES GRANDES SECTIONS --- */
+/* --- CONFIGURATION DES GRANDES SECTIONS (CARTES BLANCHES) --- */
 section {
     max-width: 1100px;
     margin: 4rem auto; /* Centre le contenu horizontalement */
     padding: 3rem 2rem;
-    background: rgba(255, 255, 255, 0.04); /* Conteneur global très discret */
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff; /* Fond blanc opaque pour toutes les sections */
     border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    color: #2d3748; /* Écriture noire/sombre par défaut dans les sections */
 }
 
 section h2 {
-    color: #ffffff;
+    color: #1a202c; /* Titres de sections en noir */
     font-size: 2rem;
     margin-bottom: 2.5rem;
     text-align: center;
@@ -130,8 +130,43 @@ section h2::after {
     transform: translateX(-50%);
     width: 80px;
     height: 3px;
-    background: linear-gradient(to right, #4a5568, #ffffff);
+    background: linear-gradient(to right, #4a5568, #2d3748); /* Ligne décorative sombre */
     border-radius: 2px;
+}
+
+/* Ajustement pour le texte de la section accueil */
+#accueil p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a5568; /* Texte de description en gris foncé/noir */
+    max-width: 800px;
+    margin: 1.5rem auto;
+}
+
+/* Ajustement pour le texte de la section CV */
+#cv p {
+    font-size: 1.1rem;
+    color: #4a5568; /* Texte du CV en gris foncé/noir */
+    margin-bottom: 1.5rem;
+}
+
+/* Bouton de téléchargement du CV (devient sombre pour trancher sur le fond blanc) */
+#cv a {
+    display: inline-block;
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    color: #ffffff;
+    padding: 1rem 3rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+#cv a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
 }
 
 /* --- SECTION ACCUEIL --- */
