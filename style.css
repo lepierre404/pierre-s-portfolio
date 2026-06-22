@@ -338,3 +338,32 @@
         .contact-icon:hover {
             transform: scale(1.2);
         }
+
+       /* Configuration du canvas en arrière-plan */
+       #hologram-bg {
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100vw;
+           height: 100vh;
+           z-index: -1; /* Reste derrière le contenu */
+           pointer-events: none; /* Permet de cliquer à travers */
+           background: #0a192f; /* Fond sombre style tech/cyber (optionnel, ajuste selon ta charte) */
+       }
+
+       /* Optionnel : S'assurer que le contenu du site se détache bien */
+       body {
+           position: relative;
+           margin: 0;
+           padding: 0;
+           color: #ffffff;
+       }
+
+       section {
+           background: rgba(255, 255, 255, 0.03); /* Légère transparence pour laisser deviner le fond */
+           backdrop-filter: blur(5px); /* Effet verre dépoli très moderne */
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           border-radius: 8px;
+           margin: 20px;
+           padding: 20px;
+       }
