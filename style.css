@@ -8,7 +8,7 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: #ffffff; /* Texte général du site en blanc pour contraster avec le fond sombre */
+    color: #000000; /* Texte général du site en blanc pour contraster avec le fond sombre */
     position: relative;
     min-height: 100vh;
 }
