@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<title>Radiofréquences & SDR – Pierre Lauret</title><meta name="description" content="Exploration des radiofréquences avec un dongle SDR : interception des signaux ADS-B émis par les avions et réception du bouquet TNT.">
+<link rel="stylesheet" href="desktop.css"></head><body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Projets</span><span class="hide">Radiofréquences & SDR</span><span class="sp"></span><span id="clock"></span></div>
+
+<section class="win open" id="projet" style="left:80px;top:48px;width:880px;height:calc(100vh - 150px)">
+ <div class="tb"><button class="dot r" aria-label="Fermer et revenir aux projets" data-back></button><button class="dot y" aria-label="Revenir aux projets" data-back></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Radiofréquences & SDR</span></div>
+ <div class="body pbody">
+  <h1>Radiofréquences & SDR</h1>
+  <p>Exploration des radiofréquences avec un dongle SDR : interception des signaux ADS-B émis par les avions et réception du bouquet TNT.</p>
+  <div class="cover"><img src="img/WP/ondes_telecom.jpg" alt="Radiofréquences & SDR" onerror="this.remove()"></div>
+  <div><span class="pill" style="cursor:default">Dongle SDR</span><span class="pill" style="cursor:default">ADS-B</span><span class="pill" style="cursor:default">TNT</span><span class="pill" style="cursor:default">Linux</span></div>
+  <h2>Ce que j’ai réalisé</h2>
+  <article class="card" style="--i:0"><div class="ic">📻</div><div><b>Intercepter des signaux ADS-B</b><p>Réception et décodage des avions via dongle SDR.</p><div class="tags"><em>Radiofréquences & SDR</em><em>Services Linux</em></div></div></article>
+  <article class="card" style="--i:1"><div class="ic">📻</div><div><b>Recevoir le bouquet TNT</b><p>Réglage antenne et fréquences, analyse du signal.</p><div class="tags"><em>Radiofréquences & SDR</em><em>Supervision & capteurs</em></div></div></article>
+  <div class="cols"><div><h2>Résultats</h2><ul style="margin-left:18px;color:var(--mute)"><li>Avions détectés grâce à leurs signaux ADS-B</li><li>Bouquet TNT reçu et analysé</li><li>Compréhension de la chaîne de réception radio</li></ul></div>
+  <div><h2>Compétences mobilisées</h2><a class="pill" href="index.html#competence=rf">📡 Radiofréquences & SDR</a><a class="pill" href="index.html#competence=linux">🐧 Services Linux</a><a class="pill" href="index.html#competence=sup">🌡️ Supervision & capteurs</a><p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la retrouver dans tous mes projets.</p></div></div>
+  <h2>À compléter</h2>
+  <p>Matériel (dongle, antenne) et logiciels de décodage. Captures du suivi des avions et du spectre TNT.</p>
+  <a class="btn o" href="index.html#projet=sdr">‹ Retour aux projets</a>
+ </div>
+</section>
+
+<nav id="dock" aria-label="Applications"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),w=$("#projet");
+if(WALLPAPER.src){const v=/\.(mp4|webm)$/i.test(WALLPAPER.src);$("#wall").innerHTML=v?'<video src="'+WALLPAPER.src+'" autoplay muted loop playsinline></video>':'<img src="'+WALLPAPER.src+'" alt="">'}
+$("#dock").innerHTML=DOCK.map(d=>'<button data-go="'+d.id+'" id="d-'+d.id+'" aria-label="'+d.n+'">'+(d.icon?'<img src="'+d.icon+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+d.e+'\'))">':d.e)+'<span class="l">'+d.n+'</span></button>').join("");
+$("#d-projets").classList.add("on");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g)location.href="index.html#open="+g.dataset.go;
+ if(e.target.closest("[data-back]"))location.href="index.html#projet=sdr";
+});
+w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+if(innerWidth>=720)w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+"px";
+const tb=w.querySelector(".tb");let ox,oy,drag=false;
+tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+tb.addEventListener("pointerup",()=>drag=false);
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+</script>
+</body></html>
