@@ -1,230 +1,48 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Safescreen : système d'affichage multimédia sécurisé</title>
-    
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safescreen – Pierre Lauret</title><meta name="description" content="Projet fictif réalisé en équipe avec mes camarades de BUT R&T : un système d’affichage multimédia sécurisé, présenté sous forme de diaporama interactif à défilement automatique.">
+<link rel="stylesheet" href="desktop.css"></head><body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Projets</span><span class="hide">Safescreen</span><span class="sp"></span><span id="clock"></span></div>
 
-    <style>
-        /* --- STYLES SPÉCIFIQUES UNIQUEMENT À CETTE PAGE (CARROUSEL 3D) --- */
-        main { padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+<section class="win open" id="projet" style="left:80px;top:48px;width:880px;height:calc(100vh - 150px)">
+ <div class="tb"><button class="dot r" aria-label="Fermer et revenir aux projets" data-back></button><button class="dot y" aria-label="Revenir aux projets" data-back></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Safescreen</span></div>
+ <div class="body pbody">
+  <h1>Safescreen</h1>
+  <p>Projet fictif réalisé en équipe avec mes camarades de BUT R&T : un système d’affichage multimédia sécurisé, présenté sous forme de diaporama interactif à défilement automatique.</p>
+  <div class="cover"><img src="img/WP/presentation_wallpaper.jpg" alt="Safescreen" onerror="this.remove()"></div>
+  <div><span class="pill" style="cursor:default">pfSense / Stormshield</span><span class="pill" style="cursor:default">LDAP / Active Directory</span><span class="pill" style="cursor:default">VirtualBox / VMware</span><span class="pill" style="cursor:default">HTML/CSS</span></div>
+  <h2>Ce que j’ai réalisé</h2>
+  <article class="card" style="--i:0"><div class="ic">🛡️</div><div><b>Sécuriser le réseau avec un pare-feu</b><p>Règles de filtrage pfSense / Stormshield.</p><div class="tags"><em>Équipements réseau</em></div></div></article>
+  <article class="card" style="--i:1"><div class="ic">🛡️</div><div><b>Centraliser les comptes utilisateurs</b><p>Annuaire LDAP côté Linux et Active Directory côté Windows.</p><div class="tags"><em>Active Directory</em><em>Services Linux</em></div></div></article>
+  <article class="card" style="--i:2"><div class="ic">🛡️</div><div><b>Monter l’environnement de test</b><p>Machines virtuelles pour chaque service.</p><div class="tags"><em>Virtualisation</em></div></div></article>
+  <article class="card" style="--i:3"><div class="ic">🛡️</div><div><b>Réaliser la présentation interactive</b><p>Défilement automatique en HTML/CSS.</p><div class="tags"><em>HTML / CSS</em></div></div></article>
+  <div class="cols"><div><h2>Résultats</h2><ul style="margin-left:18px;color:var(--mute)"><li>Réseau protégé par pare-feu</li><li>Comptes centralisés dans un annuaire</li><li>Présentation interactive réalisée en HTML/CSS</li></ul></div>
+  <div><h2>Compétences mobilisées</h2><a class="pill" href="index.html#competence=net">🛜 Équipements réseau</a><a class="pill" href="index.html#competence=ad">🗂️ Active Directory</a><a class="pill" href="index.html#competence=linux">🐧 Services Linux</a><a class="pill" href="index.html#competence=virt">🖥️ Virtualisation</a><a class="pill" href="index.html#competence=web">🎨 HTML / CSS</a><p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la retrouver dans tous mes projets.</p></div></div>
+  <h2>À compléter</h2>
+  <p>Ton rôle dans l’équipe. Captures de la présentation et de l’infrastructure.</p>
+  <a class="btn o" href="index.html#projet=saf">‹ Retour aux projets</a>
+ </div>
+</section>
 
-        .objectif-box {
-            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-            padding: 2rem; border-radius: 15px;
-            border-left: 5px solid #2d3748; margin: 2rem 0;
-        }
-
-        /* structure et animations du Carrousel 3D */
-        .carousel-outer-container {
-            position: relative; width: 100%; height: 450px;
-            display: flex; justify-content: center; align-items: center;
-            margin: 3rem 0; perspective: 1500px;
-        }
-
-        .carousel {
-            position: relative; width: 600px; height: 337px;
-            transform-style: preserve-3d; transition: transform 0.8s;
-        }
-
-        .slide {
-            position: absolute; width: 100%; height: 100%;
-            border-radius: 12px; overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            background: white;
-        }
-        .slide img { width: 100%; height: 100%; object-fit: contain; background: #eee; }
-
-        .slide.active { transform: translateZ(250px); z-index: 10; opacity: 1; }
-        .slide.prev { transform: translateX(-60%) translateZ(-150px) rotateY(25deg); z-index: 5; opacity: 0.7; }
-        .slide.next { transform: translateX(60%) translateZ(-150px) rotateY(-25deg); z-index: 5; opacity: 0.7; }
-        .slide.hidden { transform: translateZ(-400px); opacity: 0; z-index: 0; }
-
-        .nav-arrow {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            background: #2d3748; color: white; border: none;
-            width: 50px; height: 50px; cursor: pointer;
-            border-radius: 50%; z-index: 20; transition: 0.3s;
-            font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
-        }
-        .nav-arrow:hover { background: #1a202c; transform: translateY(-50%) scale(1.1); }
-        .prev-arrow { left: -20px; }
-        .next-arrow { right: -20px; }
-
-        /* Grille des fiches techniques (sombres pour trancher sur le fond blanc de la section) */
-        .technologies {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem; margin: 2rem 0;
-        }
-        .tech-card {
-            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-            padding: 1.5rem; border-radius: 15px; transition: 0.3s;
-        }
-        .tech-card h3, .tech-card p { color: white !important; } /* Force le texte des fiches en blanc */
-        .tech-card h3 { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 600;}
-
-        @media (max-width: 768px) {
-            .carousel { width: 90%; height: 200px; }
-            .carousel-outer-container { height: 300px; }
-            .nav-arrow { width: 40px; height: 40px; }
-        }
-    </style>
-</head>
-<body>
-
-    <canvas id="hologram-bg"></canvas>
-
-    <button class="language-toggle" onclick="toggleLanguage()">
-        <span id="flag">🇫🇷</span> <span id="lang-text">FR</span>
-    </button>
-
-    <header>
-        <nav>
-            <ul>
-                <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-                <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-                <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-                <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section>
-            <h1 data-fr="Safescreen : système d'affichage multimédia sécurisé" data-en="Safescreen: secure multimedia display system">Safescreen : système d'affichage multimédia sécurisé</h1>
-
-            <div class="objectif-box">
-                <p><strong data-fr="Objectif :" data-en="Objective:">Objectif :</strong> 
-                <span data-fr="Notre client était une Ehpad souhaitant mettre en place un système d'affichage multimédia pour les résidents, avec une exigence de haute disponibilité afin d'assurer une expérience utilisateur fluide et sans interruption." 
-                      data-en="Our client was an Ehpad wishing to set up a multimedia display system for residents, with a requirement for high availability in order to ensure a smooth and uninterrupted user experience.">
-                Notre client était une Ehpad souhaitant mettre en place un système d'affichage multimédia pour les résidents, avec une exigence de haute disponibilité afin d'assurer une expérience utilisateur fluide et sans interruption.
-                </span></p>
-            </div>
-
-            <div class="carousel-outer-container">
-                <button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
-                <div class="carousel" id="carousel">
-                    <div class="slide"><img src="img/Projet_pdf/1.jpg" alt="Slide 1"></div>
-                    <div class="slide"><img src="img/Projet_pdf/2.jpg" alt="Slide 2"></div>
-                    <div class="slide"><img src="img/Projet_pdf/3.jpg" alt="Slide 3"></div>
-                    <div class="slide"><img src="img/Projet_pdf/4.jpg" alt="Slide 4"></div>
-                    <div class="slide"><img src="img/Projet_pdf/5.jpg" alt="Slide 5"></div>
-                    <div class="slide"><img src="img/Projet_pdf/6.jpg" alt="Slide 6"></div>
-                    <div class="slide"><img src="img/Projet_pdf/7.jpg" alt="Slide 7"></div>
-                    <div class="slide"><img src="img/Projet_pdf/8.jpg" alt="Slide 8"></div>
-                    <div class="slide"><img src="img/Projet_pdf/9.jpg" alt="Slide 9"></div>
-                    <div class="slide"><img src="img/Projet_pdf/10.jpg" alt="Slide 10"></div>
-                    <div class="slide"><img src="img/Projet_pdf/11.jpg" alt="Slide 11"></div>
-                    <div class="slide"><img src="img/Projet_pdf/12.jpg" alt="Slide 12"></div>
-                    <div class="slide"><img src="img/Projet_pdf/13.jpg" alt="Slide 13"></div>
-                </div>
-                <button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
-            </div>
-
-            <div class="technologies">
-                <div class="tech-card">
-                    <h3 data-fr="🌐 Connectivité & segmentation réseau" 
-                        data-en="🌐 Connectivity & network segmentation">
-                        🌐 Connectivité & segmentation réseau
-                    </h3>
-                    <p data-fr="Conception d'un réseau local (LAN) segmenté pour isoler les flux audiovisuels. Optimisation de la bande passante pour garantir une diffusion continue sans impacter les services critiques de l'établissement." 
-                        data-en="Designing a segmented LAN to isolate audiovisual flows. Bandwidth optimization to ensure continuous broadcasting without impacting critical facility services.">
-                        Conception d'un réseau local (LAN) segmenté pour isoler les flux audiovisuels. Optimisation de la bande passante pour garantir une diffusion continue sans impacter les services critiques de l'établissement.
-                    </p>
-                </div>
-                <div class="tech-card">
-                    <h3 data-fr="📺 Ingénierie de diffusion multimédia" 
-                        data-en="📺 Multimedia broadcasting engineering">
-                        📺 Ingénierie de diffusion multimédia
-                    </h3>
-                    <p data-fr="Déploiement de terminaux Intel NUC configurés en mode Kiosque. Gestion centralisée des flux via un NAS haute performance pour une qualité d'image HD constante sur tout le parc d'écrans." 
-                        data-en="Deployment of Intel NUC terminals configured in kiosk mode. Centralized flow management via a high-performance NAS for consistent HD image quality across the entire screen network.">
-                        Déploiement de terminaux Intel NUC configurés en mode Kiosque. Gestion centralisée des flux via un NAS haute performance pour une qualité d'image HD constante sur tout le parc d'écrans.
-                    </p>
-                </div>
-                <div class="tech-card">
-                    <h3 data-fr="☑️ Fiabilité & haute disponibilité" 
-                        data-en="☑️ Reliability & high availability">
-                        ☑️ Fiabilité & haute disponibilité
-                    </h3>
-                    <p data-fr="Architecture robuste avec redondance des données (RAID 1) et systèmes de mise en cache locale. Une technologie invisible conçue pour fonctionner 24h/24 sans intervention technique." 
-                        data-en="Robust architecture with data redundancy (RAID 1) and local caching systems. An invisible technology designed to operate 24/7 without technical intervention.">
-                        Architecture robuste avec redondance des données (RAID 1) et systèmes de mise en cache locale. Une technologie invisible conçue pour fonctionner 24h/24 sans intervention technique.
-                    </p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        // --- LOGIQUE DU CARROUSEL ---
-        const slides = document.querySelectorAll('.slide');
-        let currentIndex = 0;
-        let autoPlayTimer;
-
-        function updateCarousel() {
-            slides.forEach((slide, index) => {
-                slide.classList.remove('active', 'prev', 'next', 'hidden');
-                if (index === currentIndex) {
-                    slide.classList.add('active');
-                } else if (index === (currentIndex - 1 + slides.length) % slides.length) {
-                    slide.classList.add('prev');
-                } else if (index === (currentIndex + 1) % slides.length) {
-                    slide.classList.add('next');
-                } else {
-                    slide.classList.add('hidden');
-                }
-            });
-        }
-
-        function nextSlide() {
-            currentIndex = (currentIndex + 1) % slides.length;
-            updateCarousel();
-            resetAutoPlay();
-        }
-
-        function prevSlide() {
-            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-            updateCarousel();
-            resetAutoPlay();
-        }
-
-        function startAutoPlay() {
-            autoPlayTimer = setInterval(nextSlide, 4000); 
-        }
-
-        function resetAutoPlay() {
-            clearInterval(autoPlayTimer);
-            startAutoPlay();
-        }
-
-        // --- LOGIQUE DE TRADUCTION ---
-        let currentLang = 'fr';
-        function toggleLanguage() {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            const flag = document.getElementById('flag');
-            const langText = document.getElementById('lang-text');
-            
-            document.querySelectorAll('[data-fr][data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-            
-            if (currentLang === 'fr') {
-                flag.textContent = '🇫🇷'; langText.textContent = 'FR';
-                document.documentElement.lang = 'fr';
-            } else {
-                flag.textContent = '🇬🇧'; langText.textContent = 'EN';
-                document.documentElement.lang = 'en';
-            }
-        }
-
-        // Initialisation
-        updateCarousel();
-        startAutoPlay();
-    </script>
-</body>
-</html>
+<nav id="dock" aria-label="Applications"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),w=$("#projet");
+if(WALLPAPER.src){const v=/\.(mp4|webm)$/i.test(WALLPAPER.src);$("#wall").innerHTML=v?'<video src="'+WALLPAPER.src+'" autoplay muted loop playsinline></video>':'<img src="'+WALLPAPER.src+'" alt="">'}
+$("#dock").innerHTML=DOCK.map(d=>'<button data-go="'+d.id+'" id="d-'+d.id+'" aria-label="'+d.n+'">'+(d.icon?'<img src="'+d.icon+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+d.e+'\'))">':d.e)+'<span class="l">'+d.n+'</span></button>').join("");
+$("#d-projets").classList.add("on");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g)location.href="index.html#open="+g.dataset.go;
+ if(e.target.closest("[data-back]"))location.href="index.html#projet=saf";
+});
+w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+if(innerWidth>=720)w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+"px";
+const tb=w.querySelector(".tb");let ox,oy,drag=false;
+tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+tb.addEventListener("pointerup",()=>drag=false);
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+</script>
+</body></html>

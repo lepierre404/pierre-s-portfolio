@@ -1,164 +1,46 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interception et analyse de signaux RF</title>
-  
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiofréquences & SDR – Pierre Lauret</title><meta name="description" content="Exploration des radiofréquences avec un dongle SDR : interception des signaux ADS-B émis par les avions et réception du bouquet TNT.">
+<link rel="stylesheet" href="desktop.css"></head><body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Projets</span><span class="hide">Radiofréquences & SDR</span><span class="sp"></span><span id="clock"></span></div>
 
-  <style>
-    /* Configuration spécifique aux cartes RF de cette page */
-    main { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
-    .description-box { background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #2d3748; margin: 2rem 0; }
-    .description-box img { max-width: 85%; margin: 1.5rem auto; border-radius: 8px; display: block; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+<section class="win open" id="projet" style="left:80px;top:48px;width:880px;height:calc(100vh - 150px)">
+ <div class="tb"><button class="dot r" aria-label="Fermer et revenir aux projets" data-back></button><button class="dot y" aria-label="Revenir aux projets" data-back></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Radiofréquences & SDR</span></div>
+ <div class="body pbody">
+  <h1>Radiofréquences & SDR</h1>
+  <p>Exploration des radiofréquences avec un dongle SDR : interception des signaux ADS-B émis par les avions et réception du bouquet TNT.</p>
+  <div class="cover"><img src="img/WP/ondes_telecom.jpg" alt="Radiofréquences & SDR" onerror="this.remove()"></div>
+  <div><span class="pill" style="cursor:default">Dongle SDR</span><span class="pill" style="cursor:default">ADS-B</span><span class="pill" style="cursor:default">TNT</span><span class="pill" style="cursor:default">Linux</span></div>
+  <h2>Ce que j’ai réalisé</h2>
+  <article class="card" style="--i:0"><div class="ic">📻</div><div><b>Intercepter des signaux ADS-B</b><p>Réception et décodage des avions via dongle SDR.</p><div class="tags"><em>Radiofréquences & SDR</em><em>Services Linux</em></div></div></article>
+  <article class="card" style="--i:1"><div class="ic">📻</div><div><b>Recevoir le bouquet TNT</b><p>Réglage antenne et fréquences, analyse du signal.</p><div class="tags"><em>Radiofréquences & SDR</em><em>Supervision & capteurs</em></div></div></article>
+  <div class="cols"><div><h2>Résultats</h2><ul style="margin-left:18px;color:var(--mute)"><li>Avions détectés grâce à leurs signaux ADS-B</li><li>Bouquet TNT reçu et analysé</li><li>Compréhension de la chaîne de réception radio</li></ul></div>
+  <div><h2>Compétences mobilisées</h2><a class="pill" href="index.html#competence=rf">📡 Radiofréquences & SDR</a><a class="pill" href="index.html#competence=linux">🐧 Services Linux</a><a class="pill" href="index.html#competence=sup">🌡️ Supervision & capteurs</a><p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la retrouver dans tous mes projets.</p></div></div>
+  <h2>À compléter</h2>
+  <p>Matériel (dongle, antenne) et logiciels de décodage. Captures du suivi des avions et du spectre TNT.</p>
+  <a class="btn o" href="index.html#projet=sdr">‹ Retour aux projets</a>
+ </div>
+</section>
 
-    .technologies { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin: 2rem 0; }
-    
-    /* Cartes technologiques sombres */
-    .tech-card { 
-      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%); 
-      padding: 2rem; border-radius: 15px; display: flex; flex-direction: column; transition: all 0.3s ease;
-    }
-    .tech-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
-    .tech-card h3, .tech-card p, .tech-card li { color: #ffffff !important; }
-    .tech-card h3 { margin-bottom: 1.2rem; font-size: 1.3rem; font-weight: 600; }
-    .tech-card p { margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.5; }
-    .tech-card ul { margin: 0 0 1.5rem 1.2rem; }
-    .tech-card li { margin-bottom: 0.6rem; font-size: 0.9rem; }
-    
-    .tech-card img { 
-      margin-top: auto; width: 100%; max-height: 200px; object-fit: contain; 
-      border-radius: 8px; background: rgba(255,255,255,0.05); padding: 5px; cursor: zoom-in;
-    }
-
-    /* Images cliquables génériques */
-    main section img { cursor: zoom-in; transition: transform 0.3s ease; }
-    main section img:hover { transform: scale(1.02); }
-
-    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; cursor: zoom-out; }
-    .modal-content { max-width: 95%; max-height: 90vh; cursor: default; }
-
-    @media (max-width: 768px) {
-      main { padding: 1.5rem; }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="hologram-bg"></canvas>
-
-  <div id="imageModal" class="modal" onclick="closeModal()">
-    <img class="modal-content" id="imgFull">
-  </div>
-
-  <button class="language-toggle" onclick="toggleLanguage()">
-    <span id="flag">🇫🇷</span> <span id="lang-text">FR</span>
-  </button>
-
-  <header>
-    <nav>
-      <ul>
-        <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-        <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-        <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-        <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section>
-      <h1 data-fr="Interception et analyse de signaux RF" data-en="RF signal interception & analysis">Interception et analyse de signaux RF</h1>
-
-      <div class="description-box">
-        <p data-fr="Exploration du spectre radiofréquence à l'aide de la technologie SDR (Software Defined Radio). Ce projet se divise en deux axes : le suivi du trafic aérien ADS-B et la réception de la TNT." data-en="Exploring the radio frequency spectrum using SDR technology. This project focuses on two areas: ADS-B aircraft traffic tracking and DTT reception.">Exploration du spectre radiofréquence à l'aide de la technologie SDR (Software Defined Radio). Ce projet se divise en deux axes : le suivi du trafic aérien ADS-B et la réception de la TNT.</p>
-      </div>
-
-      <h2 data-fr="Matériel et Logiciels" data-en="Hardware & software">Matériel et logiciels</h2>
-      
-      <div class="technologies">
-        <div class="tech-card">
-          <h3>📟 RTL-SDR Dongle</h3>
-          <p data-fr="Ce périphérique permet de recevoir des signaux SDR, mais aussi des signaux FM, DAB ou encore DVB-T." data-en="This device allows receiving SDR signals, as well as FM, DAB, or DVB-T signals.">Ce périphérique permet de recevoir des signaux SDR, mais aussi des signaux FM, DAB ou encore DVB-T.</p>
-          <img src="img/Projet_ondes_telecom/dongle_SDR.png" alt="Dongle SDR">
-        </div>  
-
-        <div class="tech-card">
-          <h3>🗼 Antenne Maison</h3>
-          <p data-fr="Utilisation d'une antenne coaxiale colinéaire en polarisation verticale. Placée en hauteur pour une réception optimale." data-en="Use of a vertical polarization collinear coaxial antenna. Placed high up for optimal reception.">Utilisation d'une antenne coaxiale colinéaire en polarisation verticale. Placée en hauteur pour une réception optimale.</p>
-          <img src="img/Projet_ondes_telecom/position_antenne_maison.png" alt="Antenne maison">
-        </div>
-
-        <div class="tech-card">
-          <h3>💻 Logiciels</h3>
-          <ul>
-            <li data-fr="Zadig : Driver USB pour la communication matériel." data-en="Zadig: USB driver for hardware communication.">Zadig : Driver USB pour la communication matériel.</li>
-            <li data-fr="AverTV : Visualisation du bouquet TNT." data-en="AverTV: Viewing the DTT bouquet.">AverTV : Visualisation du bouquet TNT.</li>
-            <li data-fr="dump1090 & RTL1090 : Décodage des données ADS-B (vols)." data-en="dump1090 & RTL1090: ADS-B data decoding (flights).">dump1090 & RTL1090 : Décodage des données ADS-B (vols).</li>
-            <li data-fr="VLC : Lecture des flux vidéos." data-en="VLC: Video stream playback.">VLC : Lecture des flux vidéos.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h2 data-fr="Suivi du trafic aérien (ADS-B)" data-en="Aircraft tracking (ADS-B)">Suivi du trafic aérien (ADS-B)</h2>
-      
-      <div class="description-box">
-        <p data-fr="Nous avons capté les trames ADS-B émises par les avions sur 1090 MHz. En utilisant dump1090, nous avons visualisé en temps réel l'indicatif (Callsign), l'altitude et la position des appareils dans un rayon de 300 km." data-en="We captured ADS-B frames emitted by aircraft on 1090 MHz. Using dump1090, we visualized the callsign, altitude, and position of aircraft within a 300 km radius in real-time.">Nous avons capté les trames ADS-B émises par les avions sur 1090 MHz. En utilisant dump1090, nous avons visualisé en temps réel l'indicatif (Callsign), l'altitude et la position des appareils dans un rayon de 300 km.</p>
-      </div>
-
-      <div class="description-box">
-        <img src="img/Projet_ondes_telecom/interface_dump1090.png" alt="Interface dump1090">
-        <p data-fr="La console dump1090 affiche les informations brutes décodées directement depuis le dongle." data-en="The dump1090 console displays raw information decoded directly from the dongle.">La console dump1090 affiche les informations brutes décodées directement depuis le dongle.</p>
-      </div>
-
-      <div class="description-box">
-        <img src="img/Projet_ondes_telecom/carte_avions.png" alt="Carte des avions">
-        <p data-fr="Corrélation des données avec Flightradar24 pour vérifier la précision de notre réception." data-en="Data correlation with Flightradar24 to verify the accuracy of our reception.">Corrélation des données avec Flightradar24 pour vérifier la précision de notre réception.</p>
-      </div>
-
-      <div class="description-box">
-        <img src="img/Projet_ondes_telecom/interface_RTL1090.png" alt="Interface RTL1090">
-        <p data-fr="L'alternative RTL1090 offers une interface graphique avec un onglet 'Scope' pour visualiser la position des avions." data-en="The RTL1090 alternative offers a graphical interface with a 'Scope' tab to visualize aircraft positions.">L'alternative RTL1090 offre une interface graphique avec un onglet 'Scope' pour visualiser la position des avions.</p>
-      </div>
-
-      <h2 data-fr="Réception TNT sur PC" data-en="DTT reception on PC">Réception TNT sur PC</h2>
-      
-      <div class="description-box">
-        <p data-fr="Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre et la constellation pour garantir une réception optimale. Le bouquet a été visionné via un dongle AverMedia sur VLC." data-en="This part consisted of installing a Yagi-Uda antenna to capture terrestrial signals. Using the TV Explorer analyzer, we studied the spectrum and constellation to ensure optimal reception. The bouquet was viewed via an AverMedia dongle on VLC.">Ce volet consistait à installer une antenne Yagi-Uda pour capter les signaux hertziens. À l'aide de l'analyseur TV Explorer, nous avons étudié le spectre et la constellation pour garantir une réception optimale. Le bouquet a été visionné via un dongle AverMedia sur VLC.</p>
-      </div>
-
-      <div class="description-box">
-        <img src="img/Projet_ondes_telecom/reception_TNT.png" alt="Réception TNT">
-        <p data-fr="Utilisation du dongle AverMedia (2) avec une mini-antenne ou une antenne Yagi-Uda via câble coaxial." data-en="Using the AverMedia dongle (2) with a mini-antenna or a Yagi-Uda antenna via coaxial cable.">Utilisation du dongle AverMedia (2) avec une mini-antenne ou une antenne Yagi-Uda via câble coaxial.</p>
-      </div>
-
-      <div class="description-box">
-        <img src="img/Projet_ondes_telecom/constellation_TNT.png" alt="Analyse TNT">
-        <p data-fr="Visualisation de la constellation 64-QAM (578,16 MHz - Canal 34). La netteté des points confirme la qualité du signal." data-en="Visualization of the 64-QAM constellation (578.16 MHz - Channel 34). The sharpness of the points confirms the signal quality.">Visualisation de la constellation 64-QAM (578,16 MHz - Canal 34). La netteté des points confirme la qualité du signal.</p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    let currentLang = 'fr';
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      document.querySelectorAll('[data-fr][data-en]').forEach(el => el.textContent = el.getAttribute(`data-${currentLang}`));
-      document.getElementById('flag').textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
-      document.getElementById('lang-text').textContent = currentLang.toUpperCase();
-    }
-
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("imgFull");
-    document.querySelectorAll('img').forEach(img => {
-      img.onclick = function() {
-        if(this.id !== "imgFull" && !this.closest('.language-toggle')) {
-          modal.style.display = "flex"; modalImg.src = this.src;
-        }
-      }
-    });
-    function closeModal() { modal.style.display = "none"; }
-  </script>
-</body>
-</html>
+<nav id="dock" aria-label="Applications"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),w=$("#projet");
+if(WALLPAPER.src){const v=/\.(mp4|webm)$/i.test(WALLPAPER.src);$("#wall").innerHTML=v?'<video src="'+WALLPAPER.src+'" autoplay muted loop playsinline></video>':'<img src="'+WALLPAPER.src+'" alt="">'}
+$("#dock").innerHTML=DOCK.map(d=>'<button data-go="'+d.id+'" id="d-'+d.id+'" aria-label="'+d.n+'">'+(d.icon?'<img src="'+d.icon+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+d.e+'\'))">':d.e)+'<span class="l">'+d.n+'</span></button>').join("");
+$("#d-projets").classList.add("on");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g)location.href="index.html#open="+g.dataset.go;
+ if(e.target.closest("[data-back]"))location.href="index.html#projet=sdr";
+});
+w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+if(innerWidth>=720)w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+"px";
+const tb=w.querySelector(".tb");let ox,oy,drag=false;
+tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+tb.addEventListener("pointerup",()=>drag=false);
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+</script>
+</body></html>
