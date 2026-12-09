@@ -1,163 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Backbone OSPF & MPLS</title>
-  
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backbone OSPF & MPLS – Pierre Lauret</title><meta name="description" content="Conception d’un cœur de réseau d’opérateur combinant routage dynamique OSPF et commutation d’étiquettes MPLS, comme sur une infrastructure de fournisseur d’accès.">
+<link rel="stylesheet" href="desktop.css"></head><body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Projets</span><span class="hide">Backbone OSPF & MPLS</span><span class="sp"></span><span id="clock"></span></div>
 
-  <style>
-    /* Styles structurels spécifiques à cette page */
-    main { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
-    .description-box { background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%); padding: 2rem; border-radius: 15px; border-left: 5px solid #2d3748; margin: 2rem 0; }
-    .technologies { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-    
-    /* Fiches technologiques sombres intégrées dans la section blanche */
-    .tech-card { background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%); padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: all 0.3s ease; }
-    .tech-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-    .tech-card h3, .tech-card p, .tech-card span { color: #ffffff !important; }
-    .tech-card h3 { font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .tech-icon { font-size: 1.8rem; }
+<section class="win open" id="projet" style="left:80px;top:48px;width:880px;height:calc(100vh - 150px)">
+ <div class="tb"><button class="dot r" aria-label="Fermer et revenir aux projets" data-back></button><button class="dot y" aria-label="Revenir aux projets" data-back></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Backbone OSPF & MPLS</span></div>
+ <div class="body pbody">
+  <h1>Backbone OSPF & MPLS</h1>
+  <p>Conception d’un cœur de réseau d’opérateur combinant routage dynamique OSPF et commutation d’étiquettes MPLS, comme sur une infrastructure de fournisseur d’accès.</p>
+  <div class="cover"><img src="img/WP/reseau_operateur.jpg" alt="Backbone OSPF & MPLS" onerror="this.remove()"></div>
+  <div><span class="pill" style="cursor:default">OSPF</span><span class="pill" style="cursor:default">MPLS</span><span class="pill" style="cursor:default">GNS3</span><span class="pill" style="cursor:default">Cisco</span></div>
+  <h2>Ce que j’ai réalisé</h2>
+  <article class="card" style="--i:0"><div class="ic">🌐</div><div><b>Configurer OSPF sur le cœur de réseau</b><p>Zones, adjacences et routage dynamique entre routeurs.</p><div class="tags"><em>Routage OSPF & MPLS</em><em>Équipements réseau</em></div></div></article>
+  <article class="card" style="--i:1"><div class="ic">🌐</div><div><b>Mettre en place MPLS</b><p>Commutation d’étiquettes entre les routeurs du backbone.</p><div class="tags"><em>Routage OSPF & MPLS</em><em>Équipements réseau</em></div></div></article>
+  <article class="card" style="--i:2"><div class="ic">🌐</div><div><b>Valider l’architecture sous GNS3</b><p>Maquette complète et jeux de tests de connectivité.</p><div class="tags"><em>Simulation réseau</em><em>Virtualisation</em></div></div></article>
+  <div class="cols"><div><h2>Résultats</h2><ul style="margin-left:18px;color:var(--mute)"><li>Routage dynamique entre tous les routeurs du cœur</li><li>Transport par étiquettes MPLS</li><li>Architecture validée par simulation</li></ul></div>
+  <div><h2>Compétences mobilisées</h2><a class="pill" href="index.html#competence=route">🧭 Routage OSPF & MPLS</a><a class="pill" href="index.html#competence=net">🛜 Équipements réseau</a><a class="pill" href="index.html#competence=sim">🧪 Simulation réseau</a><a class="pill" href="index.html#competence=virt">🖥️ Virtualisation</a><p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la retrouver dans tous mes projets.</p></div></div>
+  <h2>À compléter</h2>
+  <p>Schéma du backbone, zones OSPF et plan d’adressage. Extraits de configuration et tables MPLS.</p>
+  <a class="btn o" href="index.html#projet=bb">‹ Retour aux projets</a>
+ </div>
+</section>
 
-    /* Configuration du Carrousel de Présentation */
-    .carousel-outer-container { position: relative; width: 100%; height: 450px; display: flex; justify-content: center; align-items: center; margin: 3rem 0; perspective: 1500px; }
-    .carousel { position: relative; width: 600px; height: 337px; transform-style: preserve-3d; transition: transform 0.8s; }
-    .slide { position: absolute; width: 100%; height: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); background: white; }
-    .slide img { width: 100%; height: 100%; object-fit: contain; background: #eee; cursor: zoom-in; }
-    .slide.active { transform: translateZ(250px); z-index: 10; opacity: 1; }
-    .slide.prev { transform: translateX(-60%) translateZ(-150px) rotateY(25deg); z-index: 5; opacity: 0.7; }
-    .slide.next { transform: translateX(60%) translateZ(-150px) rotateY(-25deg); z-index: 5; opacity: 0.7; }
-    .slide.hidden { transform: translateZ(-400px); opacity: 0; z-index: 0; }
-    
-    .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: #2d3748; color: white; border: none; width: 50px; height: 50px; cursor: pointer; border-radius: 50%; z-index: 20; transition: 0.3s; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
-    .nav-arrow:hover { background: #1a202c; transform: translateY(-50%) scale(1.1); }
-    .prev-arrow { left: -20px; }
-    .next-arrow { right: -20px; }
-
-    .modal { display: none; position: fixed; z-index: 2000; padding: 20px; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); cursor: zoom-out; justify-content: center; align-items: center; }
-    .modal-content { max-width: 95%; max-height: 90vh; border-radius: 5px; }
-    
-    @media (max-width: 768px) {
-      .carousel { width: 90%; height: 200px; }
-      .carousel-outer-container { height: 300px; }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="hologram-bg"></canvas>
-
-  <div id="imageModal" class="modal" onclick="closeModal()">
-    <img class="modal-content" id="imgFull">
-  </div>
-
-  <button class="language-toggle" onclick="toggleLanguage()">
-    <span id="flag">🇫🇷</span> <span id="lang-text">FR</span>
-  </button>
-
-  <header>
-    <nav>
-        <ul>
-            <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-            <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-            <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-            <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-        </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section>
-      <h1 data-fr="Architecture réseau opérateur : OSPF & MPLS" data-en="Operator network architecture: OSPF & MPLS">Architecture réseau opérateur : OSPF & MPLS</h1>
-      
-      <div class="description-box">
-        <p><strong data-fr="Description :" data-en="Description:">Description :</strong> 
-        <span data-fr="Conception et déploiement d'un cœur de réseau (backbone) d'un opérateur pour ses clients. Ce projet met en œuvre un routage dynamique robuste via OSPF et l'optimisation du transport de données par l'étiquetage MPLS. 3 IGP différents ont été utilisés afin de reproduire les différentes topologies possibles des clients d'un opérateur. Nous retrouvons donc EIGRP, OSPF et RIP, qui appartiennent chacun à un siège. Pour relier les différents sièges à leurs sites distants, nous avons utilisé des VRF et du MPLS afin de permettre une séparation complète des flux et une meilleure gestion du réseau." data-en="Design and deployment of an operator backbone for their clients. This project implements robust dynamic routing via OSPF and data transport optimization through MPLS labeling. 3 different IGP protocols were used to reproduce the various possible topologies of the operator's clients. We find EIGRP, OSPF and RIP, each belonging to a different office. To connect the different offices to their remote sites, we used VRFs and MPLS to allow complete separation of traffic flows and better network management.">Conception et déploiement d'un cœur de réseau (backbone) d'un opérateur pour ses clients. Ce projet met en œuvre un routage dynamique robuste via OSPF et l'optimisation du transport de données par l'étiquetage MPLS. 3 IGP différents ont été utilisés afin de reproduire les différentes topologies possibles des clients d'un opérateur. Nous retrouvons donc EIGRP, OSPF et RIP, qui appartiennent chacun à une entreprise. Pour relier les différents sièges à leurs sites distants, j'ai utilisé des VRF et du MPLS afin de permettre une séparation complète des flux et une meilleure gestion du réseau.
-        </span></p>
-      </div>
-
-      <h2 data-fr="Technologies clés" data-en="Key technologies">Technologies clés</h2>
-      <div class="technologies">
-        <div class="tech-card">
-          <h3><span class="tech-icon">🛣️</span> IGP</h3>
-          <p data-fr="Différents IGP ont été utilisés, comme OSPF, EIGRP ou encore RIP. Ces derniers permettent une étanchéité et une redistribution des routes aux 2 extrémités du tunnel (entre 2 sites)." data-en="Different IGP were used, such as OSPF, EIGRP or RIP. These allow for sealing and route redistribution at both ends of the tunnel (between 2 sites).">Différents IGP ont été utilisés, comme OSPF, EIGRP ou encore RIP. Ces derniers permettent une étanchéité et une redistribution des routes aux 2 extrémités du tunnel (entre 2 sites).</p>
-        </div>
-        <div class="tech-card">
-          <h3><span class="tech-icon">🏷️</span> MPLS</h3>
-          <p data-fr="Technologie permettant une commutation par étiquettes pour accélérer le transfert et préparer le réseau aux couches de niveau 2 et 3 du modèle OSI." data-en="Label switching technology to speed up forwarding and prepare the network for L2 and L3 layers of the OSI model.">Technologie permettant une commutation par étiquettes pour accélérer le transfert et préparer le réseau aux couches de niveau 2 et 3 du modèle OSI.</p>
-        </div>
-        <div class="tech-card">
-          <h3><span class="tech-icon">☁️​</span> <span data-fr="Évasion Internet via VRF dédié" data-en="Dedicated VRF for Internet Egress">Évasion Internet via VRF dédié</span></h3>
-          <p data-fr="Création d'une instance de routage virtuelle (VRF) spécifique pour segmenter hermétiquement le trafic Internet du trafic privé des clients. Cette méthode garantit une sécurité maximale en isolant les tables de routage et permet de gérer finement l'accès au réseau public via NAT et routes par défaut." data-en="Creation of a dedicated virtual routing instance (VRF) to hermetically segment Internet traffic from private client traffic. This method ensures maximum security by isolating routing tables and allows fine-grained management of public network access via NAT and default routes.">Création d'une instance de routage virtuelle (VRF) spécifique pour segmenter hermétiquement le trafic Internet du trafic privé des clients. Cette méthode garantit une sécurité maximale en isolant les tables de routage et permet de gérer finement l'accès au réseau public via NAT et routes par défaut.</p>
-        </div>
-      </div>
-
-      <h2 data-fr="Ma présentation finale" data-en="My final presentation">Ma présentation finale</h2>
-      
-      <div class="carousel-outer-container">
-          <button class="nav-arrow prev-arrow" onclick="prevSlide()">&#10094;</button>
-          <div class="carousel" id="carousel">
-              <div class="slide"><img src="img/Projet_reseau_operateur/1.jpg" alt="Slide 1"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/2.jpg" alt="Slide 2"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/3.jpg" alt="Slide 3"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/4.jpg" alt="Slide 4"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/5.jpg" alt="Slide 5"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/6.jpg" alt="Slide 6"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/7.jpg" alt="Slide 7"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/8.jpg" alt="Slide 8"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/9.jpg" alt="Slide 9"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/10.jpg" alt="Slide 10"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/11.jpg" alt="Slide 11"></div>
-              <div class="slide"><img src="img/Projet_reseau_operateur/12.jpg" alt="Slide 12"></div>
-          </div>
-          <button class="nav-arrow next-arrow" onclick="nextSlide()">&#10095;</button>
-      </div>
-
-      <h2 data-fr="Conclusion" data-en="Conclusion">Conclusion</h2>
-      <div class="description-box">
-        <p data-fr="Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète, alliant la robustesse du routage dynamique (OSPF, EIGRP) à la performance de la commutation par étiquettes MPLS. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé, me permettant de garantir une segmentation hermétique et sécurisée des flux. Ce travail démontre ma capacité à administrer des infrastructures multi-services complexes tout en respectant les impératifs d'isolation et de haute disponibilité propres aux environnements de production." data-en="This project allowed me to design a complete operator core network architecture, combining the robustness of dynamic routing (OSPF, EIGRP) with the performance of MPLS label switching. The implementation of a dedicated VRF for Internet egress was a key step, enabling me to ensure hermetic and secure segmentation of traffic flows. This work demonstrates my ability to manage complex multi-service infrastructures_ while respecting the imperatives of isolation and high availability inherent to production environments.">Ce projet m'a permis de concevoir une architecture de cœur de réseau opérateur complète, alliant la robustesse du routage dynamique (OSPF, EIGRP) à la performance de la commutation par étiquettes MPLS. La mise en œuvre d'une VRF dédiée à l'évasion Internet a constitué une étape clé, me permettant de garantir une segmentation hermétique et sécurisée des flux. Ce travail démontre ma capacité à administrer des infrastructures multi-services complexes tout en respectant les impératifs d'isolation et de haute disponibilité propres aux environnements de production.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    let currentLang = 'fr';
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      document.querySelectorAll('[data-fr][data-en]').forEach(el => el.textContent = el.getAttribute(`data-${currentLang}`));
-      document.getElementById('flag').textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
-    }
-
-    const slides = document.querySelectorAll('.slide');
-    let currentIndex = 0;
-    let autoPlayTimer;
-
-    function updateCarousel() {
-        slides.forEach((slide, index) => {
-            slide.classList.remove('active', 'prev', 'next', 'hidden');
-            if (index === currentIndex) { slide.classList.add('active'); } 
-            else if (index === (currentIndex - 1 + slides.length) % slides.length) { slide.classList.add('prev'); } 
-            else if (index === (currentIndex + 1) % slides.length) { slide.classList.add('next'); } 
-            else { slide.classList.add('hidden'); }
-        });
-    }
-
-    function nextSlide() { currentIndex = (currentIndex + 1) % slides.length; updateCarousel(); resetAutoPlay(); }
-    function prevSlide() { currentIndex = (currentIndex - 1 + slides.length) % slides.length; updateCarousel(); resetAutoPlay(); }
-    function startAutoPlay() { autoPlayTimer = setInterval(nextSlide, 4000); }
-    function resetAutoPlay() { clearInterval(autoPlayTimer); startAutoPlay(); }
-
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("imgFull");
-    document.querySelectorAll('.slide img').forEach(img => {
-      img.onclick = function() { modal.style.display = "flex"; modalImg.src = this.src; }
-    });
-    function closeModal() { modal.style.display = "none"; }
-
-    updateCarousel();
-    startAutoPlay();
-  </script>
-</body>
-</html>
+<nav id="dock" aria-label="Applications"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),w=$("#projet");
+if(WALLPAPER.src){const v=/\.(mp4|webm)$/i.test(WALLPAPER.src);$("#wall").innerHTML=v?'<video src="'+WALLPAPER.src+'" autoplay muted loop playsinline></video>':'<img src="'+WALLPAPER.src+'" alt="">'}
+$("#dock").innerHTML=DOCK.map(d=>'<button data-go="'+d.id+'" id="d-'+d.id+'" aria-label="'+d.n+'">'+(d.icon?'<img src="'+d.icon+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+d.e+'\'))">':d.e)+'<span class="l">'+d.n+'</span></button>').join("");
+$("#d-projets").classList.add("on");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g)location.href="index.html#open="+g.dataset.go;
+ if(e.target.closest("[data-back]"))location.href="index.html#projet=bb";
+});
+w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+if(innerWidth>=720)w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+"px";
+const tb=w.querySelector(".tb");let ox,oy,drag=false;
+tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+tb.addEventListener("pointerup",()=>drag=false);
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+</script>
+</body></html>

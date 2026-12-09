@@ -1,179 +1,47 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Supervision via Raspberry PI</title>
-  
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision via Raspberry Pi – Pierre Lauret</title><meta name="description" content="Une Raspberry Pi configurée pour superviser en continu la température et l’humidité d’une pièce, avec des mesures consultables à distance.">
+<link rel="stylesheet" href="desktop.css"></head><body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Projets</span><span class="hide">Supervision via Raspberry Pi</span><span class="sp"></span><span id="clock"></span></div>
 
-  <style>
-    /* Styles structurels spécifiques aux éléments internes de cette page */
-    main { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+<section class="win open" id="projet" style="left:80px;top:48px;width:880px;height:calc(100vh - 150px)">
+ <div class="tb"><button class="dot r" aria-label="Fermer et revenir aux projets" data-back></button><button class="dot y" aria-label="Revenir aux projets" data-back></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Supervision via Raspberry Pi</span></div>
+ <div class="body pbody">
+  <h1>Supervision via Raspberry Pi</h1>
+  <p>Une Raspberry Pi configurée pour superviser en continu la température et l’humidité d’une pièce, avec des mesures consultables à distance.</p>
+  <div class="cover"><img src="img/WP/projet_raspberry_P1.jpg" alt="Supervision via Raspberry Pi" onerror="this.remove()"></div>
+  <div><span class="pill" style="cursor:default">Raspberry Pi</span><span class="pill" style="cursor:default">Linux</span><span class="pill" style="cursor:default">Python</span><span class="pill" style="cursor:default">Capteur température/humidité</span></div>
+  <h2>Ce que j’ai réalisé</h2>
+  <article class="card" style="--i:0"><div class="ic">🍓</div><div><b>Installer et configurer la Raspberry Pi</b><p>Système, accès SSH et services en ligne de commande.</p><div class="tags"><em>Services Linux</em></div></div></article>
+  <article class="card" style="--i:1"><div class="ic">🍓</div><div><b>Lire la température et l’humidité</b><p>Script Python qui interroge le capteur à intervalle régulier.</p><div class="tags"><em>Python</em><em>Supervision & capteurs</em></div></div></article>
+  <article class="card" style="--i:2"><div class="ic">🍓</div><div><b>Afficher les mesures sur une page web</b><p>Serveur web léger et page HTML/CSS mise à jour automatiquement.</p><div class="tags"><em>HTML / CSS</em><em>Services Linux</em><em>Python</em></div></div></article>
+  <div class="cols"><div><h2>Résultats</h2><ul style="margin-left:18px;color:var(--mute)"><li>Mesures relevées automatiquement</li><li>Consultation via une interface web</li><li>Système administré entièrement en ligne de commande</li></ul></div>
+  <div><h2>Compétences mobilisées</h2><a class="pill" href="index.html#competence=linux">🐧 Services Linux</a><a class="pill" href="index.html#competence=py">🐍 Python</a><a class="pill" href="index.html#competence=sup">🌡️ Supervision & capteurs</a><a class="pill" href="index.html#competence=web">🎨 HTML / CSS</a><p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la retrouver dans tous mes projets.</p></div></div>
+  <h2>À compléter</h2>
+  <p>Matériel utilisé et schéma de câblage. Captures ou résultats chiffrés des relevés.</p>
+  <a class="btn o" href="index.html#projet=rpi">‹ Retour aux projets</a>
+ </div>
+</section>
 
-    /* Objectif Box */
-    .objectif-box {
-      background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-      padding: 2rem; border-radius: 15px;
-      border-left: 5px solid #2d3748; margin: 2rem 0;
-    }
-
-    /* Images cliquables génériques de la page */
-    main section img {
-      max-width: 80%; border-radius: 10px; margin: 2rem auto; display: block;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.15); cursor: zoom-in; transition: transform 0.3s ease;
-    }
-    main section img:hover { transform: scale(1.02); }
-
-    .technologies { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-
-    /* Fiches technologiques sombres intégrées dans la section blanche */
-    .tech-card {
-      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-      padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: all 0.3s ease;
-    }
-    .tech-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-    .tech-card h3, .tech-card p, .tech-card li, .tech-card span { color: #ffffff !important; }
-    .tech-card h3 { font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .tech-icon { font-size: 1.8rem; }
-    .tech-card ul { margin-top: 1rem; padding-left: 1.5rem; }
-    .tech-card li { margin-bottom: 0.5rem; }
-    .tech-card img { max-width: 100%; height: auto; margin: 1rem auto 0 auto; box-shadow: none; cursor: zoom-in; }
-
-    /* STYLES POUR LA MODALE (LIGHTBOX) */
-    .modal { display: none; position: fixed; z-index: 2000; padding: 20px; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); cursor: zoom-out; justify-content: center; align-items: center; }
-    .modal-content { margin: auto; display: block; max-width: 95%; max-height: 90vh; border-radius: 5px; cursor: default; }
-    .close-modal { position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
-
-    @media (max-width: 768px) {
-      .technologies { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="hologram-bg"></canvas>
-
-  <div id="imageModal" class="modal" onclick="closeModal()">
-    <span class="close-modal">&times;</span>
-    <img class="modal-content" id="imgFull">
-  </div>
-
-  <button class="language-toggle" onclick="toggleLanguage()">
-    <span id="flag">🇫🇷</span> <span id="lang-text">FR</span>
-  </button>
-
-  <header>
-    <nav>
-      <ul>
-        <li><a href="index.html#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-        <li><a href="index.html#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-        <li><a href="index.html#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-        <li><a href="index.html#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section>
-      <h1 data-fr="Supervision via Raspberry PI" data-en="Monitoring through Raspberry PI">Supervision via Raspberry PI</h1>
-      
-      <div class="objectif-box">
-        <p><strong data-fr="Objectif :" data-en="Objective:">Objectif :</strong> <span data-fr="Surveiller la température et l'humidité de la salle serveur afin d'agir rapidement sur la climatisation en cas de problème." data-en="Monitor the temperature and humidity of the server room to quickly act on air conditioning in case of problems.">Surveiller la température et l'humidité de la salle serveur afin d'agir rapidement sur la climatisation en cas de problème.</span></p>
-      </div>
-
-      <h2 data-fr="Technologies utilisées" data-en="Technologies Used">Technologies utilisées</h2>
-      <div class="technologies">
-        <div class="tech-card">
-          <h3><span class="tech-icon">🐍</span> Python</h3>
-          <p data-fr="Langage de programmation utilisé pour développer le script de collecte et d'envoi des données de température et d'humidité." data-en="Programming language used to develop the script for collecting and sending temperature and humidity data.">Langage de programmation utilisé pour développer le script de collecte et d'envoi des données de température et d'humidité.</p>
-          <ul>
-            <li data-fr="Lecture des capteurs" data-en="Sensor reading">Lecture des capteurs</li>
-            <li data-fr="Traitement des données" data-en="Data processing">Traitement des données</li>
-            <li data-fr="Communication avec l'API" data-en="API communication">Communication avec l'API</li>
-          </ul>
-        </div>
-
-        <div class="tech-card">
-          <h3><span class="tech-icon">🥧</span> Raspberry PI</h3>
-          <p data-fr="Micro-ordinateur servant de plateforme pour héberger le système de surveillance et connecter les capteurs." data-en="Microcomputer serving as a platform to host the monitoring system and connect sensors.">Micro-ordinateur servant de plateforme pour héberger le système de surveillance et connecter les capteurs.</p>
-          <ul>
-            <li data-fr="Faible consommation" data-en="Low power consumption">Faible consommation</li>
-            <li data-fr="GPIO pour capteurs" data-en="GPIO for sensors">GPIO pour capteurs</li>
-            <li data-fr="Connexion réseau" data-en="Network connection">Connexion réseau</li>
-          </ul>
-          <img src="img/Projet_Raspberry_PI/raspberry_PI_P1.webp" alt="Logo Raspberry PI">
-        </div>
-
-        <div class="tech-card">
-          <h3><span class="tech-icon">📡</span> <span data-fr="Protocole MQTT" data-en="MQTT Protocol">Protocole MQTT</span></h3>
-          <p data-fr="Protocole de messagerie léger permettant la transmission des données entre le Raspberry PI and le serveur cloud." data-en="Lightweight messaging protocol enabling data transmission between the Raspberry PI and cloud server.">Protocole de messagerie léger permettant la transmission des données entre le Raspberry PI et le serveur cloud.</p>
-          <ul>
-            <li>Pub/Sub messaging</li>
-            <li data-fr="Faible bande passante" data-en="Low bandwidth">Faible bande passante</li>
-            <li data-fr="Communication temps réel" data-en="Real-time communication">Communication temps réel</li>
-          </ul>
-          <img src="img/Projet_Raspberry_PI/protocole_MQTT_P1.png" alt="Logo MQTT">
-        </div>
-
-        <div class="tech-card">
-          <h3><span class="tech-icon">☁️</span> API Ubidots</h3>
-          <p data-fr="Plateforme IoT cloud pour stocker, visualiser et analyser les données de température et d'humidité collectées." data-en="Cloud IoT platform to store, visualize and analyze collected temperature and humidity data.">Plateforme IoT cloud pour stocker, visualiser et analyser les données de température et d'humidité collectées.</p>
-          <ul>
-            <li data-fr="Stockage des données" data-en="Data storage">Stockage des données</li>
-            <li data-fr="Tableaux de bord" data-en="Dashboards">Tableaux de bord</li>
-            <li data-fr="Alertes configurables" data-en="Configurable alerts">Alertes configurables</li>
-          </ul>
-          <img src="img/Projet_Raspberry_PI/fonctionnement_API_P1.png" alt="Logo Ubidots">
-        </div>
-      </div>
-
-      <h2 data-fr="Architecture du projet" data-en="Project Architecture">Architecture du projet</h2>
-      <img src="img/Projet_Raspberry_PI/topo_finale_P1.jpg" alt="Topologie finale du projet">
-
-      <p data-fr="J'ai utilisé une API nommée Ubidots qui publiait les données de température et d'humidité. Le Raspberry PI collecte les données des capteurs via les ports GPIO, traite ces informations avec un script Python, puis les envoie vers Ubidots via le protocole MQTT. La plateforme Ubidots permet ensuite de visualiser ces données en temps réel et de configurer des alertes en cas de dépassement de seuils critiques." data-en="I used an API called Ubidots that published temperature and humidity data. The Raspberry PI collects sensor data via GPIO ports, processes this information with a Python script, then sends it to Ubidots via the MQTT protocol. The Ubidots platform then allows real-time visualization of this data and configuration of alerts in case of critical threshold exceedances.">J'ai utilisé une API nommée Ubidots qui publiait les données de température et d'humidité. Le Raspberry PI collecte les données des capteurs via les ports GPIO, traite ces informations avec un script Python, puis les envoie vers Ubidots via le protocole MQTT. La plateforme Ubidots permet ensuite de visualiser ces données en temps réel et de configurer des alertes en cas de dépassement de seuils critiques.</p>
-
-      <h2 data-fr="Compétences acquises" data-en="Skills Acquired">Compétences acquises</h2>
-      <div class="objectif-box">
-        <p data-fr="Ce projet m'a permis de développer des compétences en programmation Python, en gestion de protocoles IoT (MQTT), en configuration de Raspberry PI, et en intégration de services cloud pour la supervision en temps réel." data-en="This project allowed me to develop skills in Python programming, IoT protocol management (MQTT), Raspberry PI configuration, and cloud service integration for real-time monitoring.">Ce projet m'a permis de développer des compétences en programmation Python, en gestion de protocoles IoT (MQTT), en configuration de Raspberry PI, et en intégration de services cloud pour la supervision en temps réel.</p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    /* --- Gestion de la Langue --- */
-    let currentLang = 'fr';
-    function toggleLanguage() {
-      currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      const flag = document.getElementById('flag');
-      const langText = document.getElementById('lang-text');
-      const elements = document.querySelectorAll('[data-fr][data-en]');
-      elements.forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
-      });
-      if (currentLang === 'fr') {
-        flag.textContent = '🇫🇷'; langText.textContent = 'FR';
-        document.documentElement.lang = 'fr';
-      } else {
-        flag.textContent = '🇬🇧'; langText.textContent = 'EN';
-        document.documentElement.lang = 'en';
-      }
-    }
-
-    /* --- Gestion de l'affichage des images (Lightbox) --- */
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("imgFull");
-    
-    document.querySelectorAll('img').forEach(img => {
-      img.onclick = function(e) {
-        if(this.id === "imgFull" || this.closest('.language-toggle')) return;
-        modal.style.display = "flex";
-        modalImg.src = this.src;
-      }
-    });
-
-    function closeModal() { modal.style.display = "none"; }
-    document.addEventListener('keydown', e => { if (e.key === "Escape") closeModal(); });
-  </script>
-</body>
-</html>
+<nav id="dock" aria-label="Applications"></nav>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),w=$("#projet");
+if(WALLPAPER.src){const v=/\.(mp4|webm)$/i.test(WALLPAPER.src);$("#wall").innerHTML=v?'<video src="'+WALLPAPER.src+'" autoplay muted loop playsinline></video>':'<img src="'+WALLPAPER.src+'" alt="">'}
+$("#dock").innerHTML=DOCK.map(d=>'<button data-go="'+d.id+'" id="d-'+d.id+'" aria-label="'+d.n+'">'+(d.icon?'<img src="'+d.icon+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+d.e+'\'))">':d.e)+'<span class="l">'+d.n+'</span></button>').join("");
+$("#d-projets").classList.add("on");
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g)location.href="index.html#open="+g.dataset.go;
+ if(e.target.closest("[data-back]"))location.href="index.html#projet=rpi";
+});
+w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+if(innerWidth>=720)w.style.left=Math.max(10,(innerWidth-w.offsetWidth)/2)+"px";
+const tb=w.querySelector(".tb");let ox,oy,drag=false;
+tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+tb.addEventListener("pointerup",()=>drag=false);
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+</script>
+</body></html>

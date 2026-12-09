@@ -1,189 +1,203 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio de LAURET Pierre</title>
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio 2.0 – Pierre Lauret</title>
+<link rel="stylesheet" href="desktop.css">
 </head>
 <body>
+<div id="wall" aria-hidden="true"><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<div id="bar"><b>Portfolio</b><span class="hide">Fichier</span><span class="hide">Compétences</span><span class="sp"></span><span id="clock"></span></div>
 
-    <canvas id="hologram-bg"></canvas>
+<section class="win" id="accueil" style="left:60px;top:60px;width:520px;height:440px">
+ <div class="tb"><button class="dot r" aria-label="Fermer"></button><button class="dot y" aria-label="Réduire"></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Accueil</span></div>
+ <div class="body">
+  <div class="me"><img src="img/photo_identite_LAURET_Pierre.jpeg" alt="Photo de Pierre Lauret" onerror="this.style.display='none'">
+   <div><h1>Pierre Lauret</h1><p>Étudiant en BUT Réseaux &amp; Télécommunications, IUT de Terre Sainte</p></div></div>
+  <h2>Passionné par les réseaux et l’administration de serveurs</h2>
+  <p>Je configure des équipements, déploie des services Linux en ligne de commande et simule des architectures complètes. Vous cherchez une compétence précise ? Ouvrez le moteur et voyez, tâche par tâche, où je l’ai mise en œuvre.</p>
+  <button class="btn" data-open="competences">Lancer le moteur de compétences</button>
+  <button class="btn o" data-open="cv">Voir mon CV</button>
+ </div>
+</section>
 
-    <button class="language-toggle" onclick="toggleLanguage()">
-        <span id="flag">🇫🇷</span>
-        <span id="lang-text">EN</span>
-    </button>
+<section class="win" id="competences" style="left:150px;top:44px;width:860px;height:560px">
+ <div class="tb"><button class="dot r" aria-label="Fermer"></button><button class="dot y" aria-label="Réduire"></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Moteur de compétences</span></div>
+ <div class="eng">
+  <aside class="side" id="side"></aside>
+  <div class="main" id="res"></div>
+ </div>
+</section>
 
-    <header>
-        <h1 data-fr="Bienvenue sur mon portfolio" data-en="Welcome to my portfolio">Bienvenue sur mon portfolio</h1>
-    </header>
+<section class="win" id="projets" style="left:110px;top:90px;width:700px;height:470px">
+ <div class="tb"><button class="dot r" aria-label="Fermer"></button><button class="dot y" aria-label="Réduire"></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Projets</span></div>
+ <div class="body" id="pbody"></div>
+</section>
 
-    <nav>
-        <ul>
-            <li><a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a></li>
-            <li><a href="#competences" data-fr="Mes compétences" data-en="My hard skills">Mes compétences</a></li>
-            <li><a href="#projets" data-fr="Mes projets" data-en="My projects">Mes projets</a></li>
-            <li><a href="#cv" data-fr="Mon CV" data-en="My resume">Mon CV</a></li>
-        </ul>
-    </nav>
+<section class="win" id="experiences" style="left:200px;top:110px;width:520px;height:380px">
+ <div class="tb"><button class="dot r" aria-label="Fermer"></button><button class="dot y" aria-label="Réduire"></button><button class="dot g" aria-label="Agrandir"></button><span class="t">Expériences</span></div>
+ <div class="body"><h1>Stage de BUT2</h1><p>À compléter : entreprise, dates, missions. Ajoutez ensuite vos tâches dans le tableau <code>TASKS</code> avec <code>p:"stage"</code> pour qu’elles apparaissent dans le moteur.</p></div>
+</section>
 
-    <section id="accueil">
-        <h2 data-fr="LAURET Pierre, Emmanuel" data-en="LAURET Pierre, Emmanuel">LAURET Pierre, Emmanuel</h2>
-        <img src="img/photo_identite_LAURET_Pierre.jpeg" alt="Photo de profil">
-        <p data-fr="Je suis actuellement étudiant en BUT Réseaux & Télécommunications, à l'IUT de Terre Sainte. Passionné par les architectures de réseaux informatiques et la télécommunication, je m’intéresse particulièrement à la mise en place et à l’administration de serveurs, notamment via des environnements Linux en ligne de commande. Je suis curieux et souhaite approfondir mes connaissances et compétences techniques dans ces domaines." 
-           data-en="I am currently a student in BUT Networks & Telecommunications, at the IUT of Terre Sainte. Passionate about computer network architectures and telecommunications, I am particularly interested in the implementation and administration of servers, notably via command line Linux environments. I am curious and wish to deepen my knowledge and technical skills in these fields.">
-            Je suis actuellement étudiant en BUT Réseaux & Télécommunications, à l'IUT de Terre Sainte. Passionné par les architectures de réseaux informatiques et la télécommunication, je m’intéresse particulièrement à la mise en place et à l’administration de serveurs, notamment via des environnements Linux en ligne de commande. Je suis curieux et souhaite approfondir mes connaissances et compétences techniques dans ces domaines.
-        </p>
-    </section>
+<section class="win" id="cv" style="left:260px;top:70px;width:460px;height:340px">
+ <div class="tb"><button class="dot r" aria-label="Fermer"></button><button class="dot y" aria-label="Réduire"></button><button class="dot g" aria-label="Agrandir"></button><span class="t">CV et contact</span></div>
+ <div class="body"><h1>Mon CV</h1><p>Téléchargez mon CV au format PDF.</p>
+  <a class="btn" href="CV_LAURET_Pierre_2026.pdf">Télécharger le CV</a><br>
+  <a class="btn o" href="mailto:p.emmanuellauret@mail.com">Écrire un mail</a>
+  <a class="btn o" href="https://www.linkedin.com/in/pierre-lauret-3aa379341/">LinkedIn</a>
+  <a class="btn o" href="https://github.com/lepierre404">GitHub</a></div>
+</section>
 
-    <section id="competences">
-        <h2 data-fr="Mes compétences" data-en="My hard skills">Mes compétences</h2>
-        <div class="skills">
-            <div class="skill">
-                <strong data-fr="Configuration équipement réseau" data-en="Network Equipment Configuration">Configuration équipements réseau</strong>
-                <p>Cisco, pfSense, Stormshield</p>
-            </div>
-            <div class="skill">
-                <strong data-fr="Configuration de serveur" data-en="Server Configuration">Configuration de services</strong>
-                <p><strong>Linux:</strong> Web, DNS, DHCP, LDAP</p>
-                <p><strong>Windows:</strong> Active Directory</p>
-            </div>
-            <div class="skill">
-                <strong data-fr="Bases en programmation" data-en="Programming Basics">Bases en language informatique</strong>
-                <p>Python, HTML/CSS</p>
-            </div>
-            <div class="skill">
-                <strong data-fr="Utilisation de logiciels réseau" data-en="Network Software Usage">Utilisation de logiciels de simulation réseau</strong>
-                <p><strong>Simulation réseau :</strong> Cisco Packet Tracer, GNS3</p>
-                <p><strong>Virtualisation :</strong> Oracle VM VirtualBox, VMware Workstation Pro</p>
-            </div>
-        </div>
-    </section>
+<nav id="dock" aria-label="Applications"></nav>
 
-    <section id="projets">
-        <h2 data-fr="Mes projets" data-en="My projects">Mes projets</h2>
-        <div class="projets">
-            <div class="projet">
-                <img src="img/WP/projet_raspberry_P1.jpg" alt="Supervision Raspberry PI" class="projet-image">
-                <div class="projet-content">
-                    <h3 data-fr="Supervision via Raspberry PI" data-en="Monitoring with Raspberry PI">Supervision via Raspberry PI</h3>
-                    <p data-fr="Configuration d'une Raspberry PI supervisant la température et l'humidité ambiante." 
-                       data-en="Configuration of a Raspberry PI monitoring temperature and ambient humidity.">
-                        Configuration d'une Raspberry PI supervisant la température et l'humidité ambiante.
-                    </p>
-                    <a href="projet_supervision_raspberry.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
-                </div>
-            </div>
-            <div class="projet">
-                <img src="img/WP/projet_redondance_P3.jpg" alt="Projet réseau redondant" class="projet-image">
-                <div class="projet-content">
-                    <h3 data-fr="Réseau multimédia redondant" data-en="Redundant Multimedia Network">Réseau multimédia redondant</h3>
-                    <p data-fr="Mise en place d'une architecture axée au service multimédia." 
-                       data-en="Implementation of a multimedia-focused architecture.">
-                        Mise en place d'une architecture axée au service multimédia.
-                    </p>
-                    <a href="projet_reseau_multimedia.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
-                </div>
-            </div>
-            <div class="projet">
-                <img src="img/WP/reseau_operateur.jpg" alt="Backbone OSPF MPLS" class="projet-image">
-                <div class="projet-content">
-                    <h3 data-fr="Backbone OSPF & MPLS" data-en="OSPF & MPLS Backbone">Backbone OSPF & MPLS</h3>
-                    <p data-fr="Conception d'un cœur de réseau opérateur avec routage dynamique et commutation d'étiquettes." 
-                       data-en="Design of an operator core network with dynamic routing and label switching.">
-                        Conception d'un cœur de réseau opérateur avec routage dynamique et commutation d'étiquettes.
-                    </p>
-                    <a href="projet_reseau_operateur.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
-                </div>
-            </div>
-            <div class="projet">
-                <img src="img/WP/ondes_telecom.jpg" alt="Interception SDR" class="projet-image">
-                <div class="projet-content">
-                    <h3 data-fr="Radiofréquences & SDR" data-en="Radio Frequencies & SDR">Radiofréquences & SDR</h3>
-                    <p data-fr="Interception de signaux ADS-B (avions) et réception du bouquet TNT via dongle SDR." 
-                       data-en="Interception of ADS-B signals (aircraft) and DVB-T reception via SDR dongle.">
-                        Interception de signaux ADS-B (avions) et réception du bouquet TNT via dongle SDR.
-                    </p>
-                    <a href="projet_telecom_sdr.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
-                </div>
-            </div>
-            <div class="projet">
-                <img src="img/WP/presentation_wallpaper.jpg" alt="Aperçu PDF" class="projet-image">
-                <div class="projet-content">
-                    <h3 data-fr="Safescreen : système d'affichage multimédia sécurisé" data-en="Safescreen: Secure Multimedia Display System">Safescreen : système d'affichage multimédia sécurisé</h3>
-                    <p data-fr="Une présentation interactive d'un projet fictif réalisé avec mes collègues de BUT Réseaux & Télécommunications, avec un défilement automatique."
-                    data-en="An interactive presentation of a fictional project carried out with my colleagues from BUT Networks & Telecommunications, with automatic scrolling.">
-                        Une présentation interactive d'un projet fictif réalisé avec mes collègues de BUT Réseaux & Télécommunications, avec un défilement automatique.
-                    </p>
-                    <a href="projet_fictif.html" data-fr="Voir le projet" data-en="View project">Voir le projet</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="cv">
-        <h2 data-fr="Mon CV" data-en="My resume">Mon CV</h2>
-        <p data-fr="Vous pouvez télécharger mon CV au format PDF ci-dessous :" 
-           data-en="You can download my resume in PDF format below:">
-            Vous pouvez télécharger mon CV au format PDF ci-dessous :
-        </p>
-        <a href="CV_LAURET_Pierre_2026.pdf" target="_blank" data-fr="Télécharger mon CV" data-en="Download my Resume">Télécharger mon CV</a>
-    </section>
-
-    <footer>
-        <p data-fr="© 2026 - LAURET Pierre | Tous droits réservés." data-en="© 2026 - LAURET Pierre | All rights reserved.">
-            © 2026 - LAURET Pierre | Tous droits réservés.
-        </p>
-        <div class="contact-info">
-            <p data-fr="Mes coordonnées :" data-en="My contact details :">
-            Mes coordonnées : 
-            </p>
-            <a href="tel:+262692522723">+262 692 52 27 23</a> |
-            <a href="mailto:p.emmanuellauret@mail.com">
-                <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.366l8.073-5.873C21.69 2.28 24 3.434 24 5.457z"/>
-                </svg>
-                Gmail</a> |
-            <a href="https://www.linkedin.com/in/pierre-lauret-3aa379341/" target="_blank">
-                <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0A66C2">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                LinkedIn</a> |
-            <a href="https://github.com/lepierre404" target="_blank" rel="noopener noreferrer">
-                <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#181717">
-                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                </svg>
-                GitHub</a>
-        </div>    
-    </footer>
-
-    <script>
-        let currentLang = 'fr';
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            const flag = document.getElementById('flag');
-            const langText = document.getElementById('lang-text');
-            
-            // Tradruire tous les éléments
-            const elements = document.querySelectorAll('[data-fr][data-en]');
-            elements.forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-            
-            // Afficher la langue ACTUELLE de la page
-            if (currentLang === 'fr') {
-                flag.textContent = '🇫🇷';
-                langText.textContent = 'FR';
-                document.documentElement.lang = 'fr';
-            } else {
-                flag.textContent = '🇬🇧';
-                langText.textContent = 'EN';
-                document.documentElement.lang = 'en';
-            }
-        }
-    </script>
+<script src="config.js"></script>
+<script>
+/* ---------- DONNÉES : à adapter ---------- */
+const SKILLS=[
+ {id:"net",n:"Équipements réseau",g:"Réseau",ic:"🛜",d:"Cisco, pfSense, Stormshield"},
+ {id:"route",n:"Routage OSPF & MPLS",g:"Réseau",ic:"🧭"},
+ {id:"linux",n:"Services Linux",g:"Systèmes",ic:"🐧",d:"Web, DNS, DHCP, LDAP"},
+ {id:"ad",n:"Active Directory",g:"Systèmes",ic:"🗂️"},
+ {id:"virt",n:"Virtualisation",g:"Systèmes",ic:"🖥️",d:"VirtualBox, VMware"},
+ {id:"sim",n:"Simulation réseau",g:"Outils",ic:"🧪",d:"Packet Tracer, GNS3"},
+ {id:"py",n:"Python",g:"Développement",ic:"🐍"},
+ {id:"web",n:"HTML / CSS",g:"Développement",ic:"🎨"},
+ {id:"rf",n:"Radiofréquences & SDR",g:"Télécoms",ic:"📡"},
+ {id:"sup",n:"Supervision & capteurs",g:"Télécoms",ic:"🌡️"}
+];
+/* Projets : "img" = vignette (chemins de ton v1), "long" = présentation détaillée,
+   "res" = résultats / ce que le projet démontre. Textes à affiner avec tes vrais détails. */
+const PROJ={
+ rpi:{n:"Supervision via Raspberry Pi",ic:"🍓",img:"img/WP/projet_raspberry_P1.jpg",u:"projet_supervision_raspberry.html",
+  d:"Température et humidité ambiantes.",
+  long:"Une Raspberry Pi configurée pour superviser en continu la température et l’humidité d’une pièce, avec des mesures consultables à distance.",
+  tools:["Raspberry Pi","Linux","Python","Capteur température/humidité"],
+  res:["Mesures relevées automatiquement","Consultation via une interface web","Système administré entièrement en ligne de commande"]},
+ mm:{n:"Réseau multimédia redondant",ic:"🎬",img:"img/WP/projet_redondance_P3.jpg",u:"projet_reseau_multimedia.html",
+  d:"Architecture axée service multimédia.",
+  long:"Mise en place d’une architecture réseau dédiée à un service multimédia, pensée pour rester disponible en cas de panne d’un lien ou d’un équipement.",
+  tools:["Cisco","Packet Tracer","Linux"],
+  res:["Aucun point de défaillance unique","Bascule testée en simulant des pannes","Service multimédia déployé sur la maquette"]},
+ bb:{n:"Backbone OSPF & MPLS",ic:"🌐",img:"img/WP/reseau_operateur.jpg",u:"projet_reseau_operateur.html",
+  d:"Cœur de réseau opérateur.",
+  long:"Conception d’un cœur de réseau d’opérateur combinant routage dynamique OSPF et commutation d’étiquettes MPLS, comme sur une infrastructure de fournisseur d’accès.",
+  tools:["OSPF","MPLS","GNS3","Cisco"],
+  res:["Routage dynamique entre tous les routeurs du cœur","Transport par étiquettes MPLS","Architecture validée par simulation"]},
+ sdr:{n:"Radiofréquences & SDR",ic:"📻",img:"img/WP/ondes_telecom.jpg",u:"projet_telecom_sdr.html",
+  d:"ADS-B et TNT via dongle SDR.",
+  long:"Exploration des radiofréquences avec un dongle SDR : interception des signaux ADS-B émis par les avions et réception du bouquet TNT.",
+  tools:["Dongle SDR","ADS-B","TNT","Linux"],
+  res:["Avions détectés grâce à leurs signaux ADS-B","Bouquet TNT reçu et analysé","Compréhension de la chaîne de réception radio"]},
+ saf:{n:"Safescreen",ic:"🛡️",img:"img/WP/presentation_wallpaper.jpg",u:"projet_fictif.html",
+  d:"Affichage multimédia sécurisé (projet fictif).",
+  long:"Projet fictif réalisé en équipe avec mes camarades de BUT R&T : un système d’affichage multimédia sécurisé, présenté sous forme de diaporama interactif à défilement automatique.",
+  tools:["pfSense / Stormshield","LDAP / Active Directory","VirtualBox / VMware","HTML/CSS"],
+  res:["Réseau protégé par pare-feu","Comptes centralisés dans un annuaire","Présentation interactive réalisée en HTML/CSS"]},
+ stage:{n:"Stage de BUT2",ic:"💼",img:"",u:"#",d:"À compléter.",long:"À compléter.",tools:[],res:[]}
+};
+/* Chaque tâche : projet, titre, description, compétences mobilisées.
+   Les descriptions sont des propositions : remplacez-les par vos vraies tâches. */
+const TASKS=[
+ {p:"rpi",t:"Installer et configurer la Raspberry Pi",d:"Système, accès SSH et services en ligne de commande.",s:["linux"]},
+ {p:"rpi",t:"Lire la température et l’humidité",d:"Script Python qui interroge le capteur à intervalle régulier.",s:["py","sup"]},
+ {p:"rpi",t:"Afficher les mesures sur une page web",d:"Serveur web léger et page HTML/CSS mise à jour automatiquement.",s:["web","linux","py"]},
+ {p:"mm",t:"Concevoir la topologie redondante",d:"Schéma avec liens et équipements doublés, validé sur simulateur.",s:["net","sim"]},
+ {p:"mm",t:"Configurer les commutateurs et routeurs Cisco",d:"VLAN, agrégation de liens et redondance de passerelle.",s:["net"]},
+ {p:"mm",t:"Déployer le service multimédia",d:"Installation et configuration du serveur sous Linux.",s:["linux","virt"]},
+ {p:"mm",t:"Tester la bascule en cas de panne",d:"Coupure de liens et mesure de la continuité de service.",s:["net","sim"]},
+ {p:"bb",t:"Configurer OSPF sur le cœur de réseau",d:"Zones, adjacences et routage dynamique entre routeurs.",s:["route","net"]},
+ {p:"bb",t:"Mettre en place MPLS",d:"Commutation d’étiquettes entre les routeurs du backbone.",s:["route","net"]},
+ {p:"bb",t:"Valider l’architecture sous GNS3",d:"Maquette complète et jeux de tests de connectivité.",s:["sim","virt"]},
+ {p:"sdr",t:"Intercepter des signaux ADS-B",d:"Réception et décodage des avions via dongle SDR.",s:["rf","linux"]},
+ {p:"sdr",t:"Recevoir le bouquet TNT",d:"Réglage antenne et fréquences, analyse du signal.",s:["rf","sup"]},
+ {p:"saf",t:"Sécuriser le réseau avec un pare-feu",d:"Règles de filtrage pfSense / Stormshield.",s:["net"]},
+ {p:"saf",t:"Centraliser les comptes utilisateurs",d:"Annuaire LDAP côté Linux et Active Directory côté Windows.",s:["ad","linux"]},
+ {p:"saf",t:"Monter l’environnement de test",d:"Machines virtuelles pour chaque service.",s:["virt"]},
+ {p:"saf",t:"Réaliser la présentation interactive",d:"Défilement automatique en HTML/CSS.",s:["web"]}
+];
+/* ---------- MOTEUR ---------- */
+const $=s=>document.querySelector(s),sel=new Set();
+const sk=id=>SKILLS.find(x=>x.id===id);
+function side(){
+ const gs=[...new Set(SKILLS.map(s=>s.g))];
+ $("#side").innerHTML=gs.map(g=>`<h3>${g}</h3>`+SKILLS.filter(s=>s.g===g).map(s=>
+  `<button class="chip" aria-pressed="${sel.has(s.id)}" data-sk="${s.id}" title="${s.d||""}"><span>${s.ic}</span>${s.n}<small>${TASKS.filter(t=>t.s.includes(s.id)).length}</small></button>`).join("")).join("")
+ +`<button class="btn o" style="margin-top:14px" id="clr">Tout effacer</button>`;
+}
+function render(){
+ side();
+ const r=$("#res");
+ if(!sel.size){r.innerHTML=`<div class="empty"><div style="font-size:44px">👈</div><h2>Choisissez une ou plusieurs compétences</h2><p style="margin:auto">Je vous montre toutes les tâches où je les ai mises en œuvre, projet après projet.</p></div>`;return}
+ const list=[...sel],all=TASKS.filter(t=>t.s.some(s=>sel.has(s)));
+ const nP=new Set(all.map(t=>t.p)).size;
+ let i=0;
+ r.innerHTML=`<div class="sum"><strong id="n">0</strong><span>tâche${all.length>1?"s":""} dans ${nP} projet${nP>1?"s":""}</span></div>`+
+ list.map(id=>{const s=sk(id),ts=TASKS.filter(t=>t.s.includes(id));
+  return `<div class="grp"><span>${s.ic} ${s.n}</span><i></i><small>${ts.length}</small></div>`+ts.map(t=>
+  `<article class="card" style="--i:${i++}"><div class="ic">${PROJ[t.p].ic}</div><div><span class="p">${PROJ[t.p].n}</span><b>${t.t}</b><p>${t.d}</p>
+  <div class="tags">${t.s.map(x=>`<em class="${sel.has(x)?"on":""}">${sk(x).n}</em>`).join("")}</div></div></article>`).join("")}).join("");
+ let c=0;const el=$("#n"),iv=setInterval(()=>{el.textContent=++c;if(c>=all.length)clearInterval(iv)},60);
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-sk]");
+ if(c){const id=c.dataset.sk;sel.has(id)?sel.delete(id):sel.add(id);render()}
+ if(e.target.id==="clr"){sel.clear();render()}
+ const o=e.target.closest("[data-open]");if(o)openWin(o.dataset.open);
+});
+/* ---------- PROJETS ---------- */
+const cov=p=>`<div class="cover">${p.img?`<img src="${p.img}" alt="" onerror="this.remove()">`:""}<span>${p.img?"":p.ic}</span></div>`;
+function projList(){
+ $("#pbody").innerHTML=`<div class="grid">`+Object.entries(PROJ).filter(([k])=>k!=="stage").map(([k,p])=>
+ `<button class="tile" data-proj="${k}">${cov(p)}<h2>${p.n}</h2><p>${p.d}</p></button>`).join("")+`</div>`;
+}
+function projDetail(k){
+ const p=PROJ[k],ts=TASKS.filter(t=>t.p===k),ids=[...new Set(ts.flatMap(t=>t.s))];
+ $("#pbody").innerHTML=`<button class="btn o back" data-proj="">‹ Tous les projets</button>
+ <div class="det"><div>${cov(p)}<h1 style="margin-top:14px">${p.n}</h1><p style="margin-top:6px">${p.long}</p>
+ <div style="margin-top:10px">${p.tools.map(x=>`<span class="pill" style="cursor:default">${x}</span>`).join("")}</div>
+ <a class="btn" href="${p.u}">Ouvrir la page du projet</a></div>
+ <div><h2>Ce que ça démontre</h2><ul>${p.res.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <h2>Tâches réalisées</h2><ul>${ts.map(t=>`<li><b>${t.t}</b> – ${t.d}</li>`).join("")}</ul>
+ <h2>Compétences mobilisées</h2>${ids.map(id=>`<button class="pill" data-gosk="${id}">${sk(id).ic} ${sk(id).n}</button>`).join("")}
+ <p style="font-size:12px;margin-top:6px">Cliquez une compétence pour la voir dans tous mes projets.</p></div></div>`;
+ $("#projets .body").scrollTop=0;
+}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-proj]");
+ if(a){a.dataset.proj?projDetail(a.dataset.proj):projList()}
+ const g=e.target.closest("[data-gosk]");
+ if(g){sel.clear();sel.add(g.dataset.gosk);openWin("competences")}
+});
+projList();
+/* ---------- FOND ---------- */
+if(WALLPAPER.src){
+ const w=$("#wall"),v=/\.(mp4|webm)$/i.test(WALLPAPER.src);
+ w.innerHTML=v?`<video src="${WALLPAPER.src}" autoplay muted loop playsinline></video>`:`<img src="${WALLPAPER.src}" alt="">`;
+}
+/* ---------- FENÊTRES ---------- */
+$("#dock").innerHTML=DOCK.map(d=>`<button data-open="${d.id}" id="d-${d.id}" aria-label="${d.n}">${d.icon?`<img src="${d.icon}" alt="" onerror="this.replaceWith(document.createTextNode('${d.e}'))">`:d.e}<span class="l">${d.n}</span></button>`).join("");
+let z=10;
+function openWin(id){const w=document.getElementById(id);w.classList.add("open");w.style.zIndex=++z;$("#d-"+id).classList.add("on");if(id==="competences")render()}
+function closeWin(w){w.classList.remove("open","max");$("#d-"+w.id).classList.remove("on")}
+document.querySelectorAll(".win").forEach(w=>{
+ w.addEventListener("pointerdown",()=>w.style.zIndex=++z);
+ w.querySelector(".dot.r").onclick=()=>closeWin(w);
+ w.querySelector(".dot.y").onclick=()=>closeWin(w);
+ w.querySelector(".dot.g").onclick=()=>w.classList.toggle("max");
+ const tb=w.querySelector(".tb");let ox,oy,drag=false;
+ tb.addEventListener("pointerdown",e=>{if(e.target.closest(".dot")||w.classList.contains("max")||innerWidth<720)return;drag=true;ox=e.clientX-w.offsetLeft;oy=e.clientY-w.offsetTop;tb.setPointerCapture(e.pointerId)});
+ tb.addEventListener("pointermove",e=>{if(!drag)return;w.style.left=Math.max(0,e.clientX-ox)+"px";w.style.top=Math.max(28,e.clientY-oy)+"px"});
+ tb.addEventListener("pointerup",()=>drag=false);
+});
+function tick(){$("#clock").textContent=new Date().toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+tick();setInterval(tick,30000);
+openWin("accueil");
+if(innerWidth>=720)openWin("competences");
+/* Liens profonds depuis les pages projets : #competence=net, #projet=rpi ou #open=cv */
+{const h=location.hash,o=h.match(/open=(\w+)/);if(o&&document.getElementById(o[1]))openWin(o[1]);const c=h.match(/competence=(\w+)/),p=h.match(/projet=(\w+)/);
+ if(c&&sk(c[1])){sel.add(c[1]);openWin("competences")}
+ if(p&&PROJ[p[1]]){openWin("projets");projDetail(p[1])}}
+</script>
 </body>
 </html>
